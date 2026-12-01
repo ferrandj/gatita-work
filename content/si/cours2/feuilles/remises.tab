@@ -1,0 +1,27 @@
+-- title: Remises selon le type de client et le montant (RECHERCHEV imbriquées)
+-- ref: 27 | Chap. 2 · I. C. 1. RECHERCHEV
+-- nom: Type_client = A10:D13
+-- nom: Bareme_remise = A18:F23
+-- note: Type_client = A10:D13 (4e colonne : numéro de barème). Bareme_remise = A18:F23 (mini, maxi, puis barèmes 1 à 4).
+A1: Un exemple de recherchev imbriquées
+@A3
+Code type client | C
+Total à payer du client | 4 500,00 €
+Barème | =RECHERCHEV(B3;Type_client;4;FAUX)
+Taux de remise du client | =RECHERCHEV(B4;Bareme_remise;B5+2;VRAI)
+A8: Les types de clients
+@A9
+Code Type client | Libellé Type client | Conditions de paiement | Barème remise
+A | Artisan | Comptant | 2
+C | Commerçant | Fin de mois | 3
+GC | Entreprise Grand compte | 30 j fin de mois | 4
+P | Particulier | Comptant | 1
+A15: Barème des remises accordées par tranche
+@A17
+Mini | Maxi | % de remise Particulier | % de remise Artisan | % de remise Commerçants | % de remise Grand Compte
+0,00 € | 999,99 € | 0,00% | 1,00% | 1,00% | 1,00%
+1 000,00 € | 2 999,99 € | 2,00% | 3,00% | 2,50% | 4,00%
+3 000,00 € | 4 999,99 € | 4,00% | 5,00% | 4,50% | 6,00%
+5 000,00 € | 6 999,99 € | 6,00% | 7,00% | 6,50% | 8,00%
+7 000,00 € | 8 999,99 € | 8,00% | 9,00% | 8,50% | 10,00%
+9 000,00 € |  | 10,00% | 13,00% | 10,00% | 14,00%

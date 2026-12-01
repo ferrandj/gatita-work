@@ -1,0 +1,15 @@
+-- title: Fiche produit en présentation horizontale (RECHERCHEH)
+-- ref: 30 | Chap. 2 · I. C. 2. RECHERCHEH
+-- nom: Produits = B4:D10
+-- note: La zone B4:D10 est nommée Produits ; le code cherché est saisi en A1.
+A1: P002
+A2: Libellé :
+A3: Prix :
+@A4
+Produit | P001 | P002 | P003
+Libellé | Écran 15' | Écran 18' | Écran 21'
+Prix | 120 € | 180 € | 240 €
+Durée Vie | 3 ans | 2 ans | 4 ans
+Taux TVA | 20% | 20% | 10%
+Protocole | POP | POP | STMP
+Audio | MP3 | MP3 | MP4

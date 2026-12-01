@@ -1,0 +1,12 @@
+-- title: Tarif des cadres pour les portraits A5 (application no 1)
+-- ref: 12 | Chap. 1 · II. A. Application no 1
+-- note: Le taux de TVA est dans la cellule D4.
+A2: Tarif des cadres pour les portraits A5
+@C3
+H.T. | T.V.A. | T.T.C.
+ | 20%
+@B5
+Plastique | 5,00
+Bois | 10,00
+Métal | 14,00
+Ajouré | 21,00

@@ -1,0 +1,34 @@
+-- title: Devis petites fournitures de bureau (application no 5)
+-- ref: 41 | Chap. 2 · I. D. 6. Application no 5
+-- note: Catalogue en B15:D24, taux de TVA en G2. Les lignes 4 à 10 du devis peuvent rester vides.
+B2: Devis petites fournitures de bureau
+G2: 20,0%
+@B3
+Référence | Libellé | PU | Quantité | Montant HT | TVA | Montant TTC
+REF001 | =SI(ESTVIDE(B4);"";SIERREUR(RECHERCHEV(B4;$B$15:$D$24;2;FAUX);"Erreur référence")) | =SI(ESTVIDE(B4);"";RECHERCHEV(B4;$B$15:$D$24;3;FAUX)) | 40 | =SI(ESTVIDE(B4);"";D4*E4) | =SI(ESTVIDE(B4);"";ARRONDI(F4*$G$2;2)) | =SI(ESTVIDE(B4);"";F4+G4)
+REF004 | =SI(ESTVIDE(B5);"";SIERREUR(RECHERCHEV(B5;$B$15:$D$24;2;FAUX);"Erreur référence")) | =SI(ESTVIDE(B5);"";RECHERCHEV(B5;$B$15:$D$24;3;FAUX)) | 12 | =SI(ESTVIDE(B5);"";D5*E5) | =SI(ESTVIDE(B5);"";ARRONDI(F5*$G$2;2)) | =SI(ESTVIDE(B5);"";F5+G5)
+REF007 | =SI(ESTVIDE(B6);"";SIERREUR(RECHERCHEV(B6;$B$15:$D$24;2;FAUX);"Erreur référence")) | =SI(ESTVIDE(B6);"";RECHERCHEV(B6;$B$15:$D$24;3;FAUX)) | 2 | =SI(ESTVIDE(B6);"";D6*E6) | =SI(ESTVIDE(B6);"";ARRONDI(F6*$G$2;2)) | =SI(ESTVIDE(B6);"";F6+G6)
+REF010 | =SI(ESTVIDE(B7);"";SIERREUR(RECHERCHEV(B7;$B$15:$D$24;2;FAUX);"Erreur référence")) | =SI(ESTVIDE(B7);"";RECHERCHEV(B7;$B$15:$D$24;3;FAUX)) | 5 | =SI(ESTVIDE(B7);"";D7*E7) | =SI(ESTVIDE(B7);"";ARRONDI(F7*$G$2;2)) | =SI(ESTVIDE(B7);"";F7+G7)
+ | =SI(ESTVIDE(B8);"";SIERREUR(RECHERCHEV(B8;$B$15:$D$24;2;FAUX);"Erreur référence")) | =SI(ESTVIDE(B8);"";RECHERCHEV(B8;$B$15:$D$24;3;FAUX)) |  | =SI(ESTVIDE(B8);"";D8*E8) | =SI(ESTVIDE(B8);"";ARRONDI(F8*$G$2;2)) | =SI(ESTVIDE(B8);"";F8+G8)
+ | =SI(ESTVIDE(B9);"";SIERREUR(RECHERCHEV(B9;$B$15:$D$24;2;FAUX);"Erreur référence")) | =SI(ESTVIDE(B9);"";RECHERCHEV(B9;$B$15:$D$24;3;FAUX)) |  | =SI(ESTVIDE(B9);"";D9*E9) | =SI(ESTVIDE(B9);"";ARRONDI(F9*$G$2;2)) | =SI(ESTVIDE(B9);"";F9+G9)
+ | =SI(ESTVIDE(B10);"";SIERREUR(RECHERCHEV(B10;$B$15:$D$24;2;FAUX);"Erreur référence")) | =SI(ESTVIDE(B10);"";RECHERCHEV(B10;$B$15:$D$24;3;FAUX)) |  | =SI(ESTVIDE(B10);"";D10*E10) | =SI(ESTVIDE(B10);"";ARRONDI(F10*$G$2;2)) | =SI(ESTVIDE(B10);"";F10+G10)
+D11: Totaux
+E11: =SOMME(E4:E10)
+F11: =SOMME(F4:F10)
+G11: =SOMME(G4:G10)
+H11: =SOMME(H4:H10)
+F12: Livraison gratuite à partir de 100 €
+F13: =SI(H11>=100;"Montant atteint";"Il manque "&100-H11&" €")
+B13: Catalogue
+@B14
+Référence | Libellé | PU
+REF001 | Stylos bleus | 0,50
+REF002 | Cahiers A4 | 1,20
+REF003 | Agrafeuses | 5,00
+REF004 | Paquets de feuilles | 3,50
+REF005 | Marqueurs permanents | 0,80
+REF006 | Rubans adhésifs | 2,30
+REF007 | Enveloppes C5 | 1,80
+REF008 | Calculatrices | 14,00
+REF009 | Classeurs | 2,25
+REF010 | Gommes | 0,60

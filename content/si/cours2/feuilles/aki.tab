@@ -1,0 +1,58 @@
+-- title: Cas de synthèse AKI — devis de cuisine (exercice autocorrigé)
+-- ref: 95 | Exercice autocorrigé · Cas AKI — feuille Devis
+-- nom: Meubles = Meubles!A2:D12
+-- nom: Clients = Clients!A2:E4
+-- nom: TVA_taux_normal = Paramètres!B1
+-- note: Dans le cas, les tables viennent d’un autre classeur ('Données AKI.xlsm'!Meubles…) ; ici elles sont dans des onglets du même classeur, mais les mêmes noms marchent. Lignes du devis : 11 à 34 (seules 11 à 18 sont remplies).
+== Devis
+A1: Entreprise AKI
+B1: DEVIS
+E4: Numéro Client :
+F4: CELT0001
+@A10
+Référence Meuble | Désignation meuble | Type meuble | PV HT | Q | Total
+CABA004 | =SI(ESTVIDE($A11);"";RECHERCHEV($A11;Meubles;2;FAUX)) | =SI(ESTVIDE($A11);"";RECHERCHEV($A11;Meubles;3;FAUX)) | =SI(ESTVIDE($A11);"";RECHERCHEV($A11;Meubles;4;FAUX)) | 3 | =SI(ESTVIDE(A11);"";D11*E11)
+CAMU006 | =SI(ESTVIDE($A12);"";RECHERCHEV($A12;Meubles;2;FAUX)) | =SI(ESTVIDE($A12);"";RECHERCHEV($A12;Meubles;3;FAUX)) | =SI(ESTVIDE($A12);"";RECHERCHEV($A12;Meubles;4;FAUX)) | 3 | =SI(ESTVIDE(A12);"";D12*E12)
+CABL006 | =SI(ESTVIDE($A13);"";RECHERCHEV($A13;Meubles;2;FAUX)) | =SI(ESTVIDE($A13);"";RECHERCHEV($A13;Meubles;3;FAUX)) | =SI(ESTVIDE($A13);"";RECHERCHEV($A13;Meubles;4;FAUX)) | 1 | =SI(ESTVIDE(A13);"";D13*E13)
+CACO007 | =SI(ESTVIDE($A14);"";RECHERCHEV($A14;Meubles;2;FAUX)) | =SI(ESTVIDE($A14);"";RECHERCHEV($A14;Meubles;3;FAUX)) | =SI(ESTVIDE($A14);"";RECHERCHEV($A14;Meubles;4;FAUX)) | 1 | =SI(ESTVIDE(A14);"";D14*E14)
+PO009 | =SI(ESTVIDE($A15);"";RECHERCHEV($A15;Meubles;2;FAUX)) | =SI(ESTVIDE($A15);"";RECHERCHEV($A15;Meubles;3;FAUX)) | =SI(ESTVIDE($A15);"";RECHERCHEV($A15;Meubles;4;FAUX)) | 16 | =SI(ESTVIDE(A15);"";D15*E15)
+AC006 | =SI(ESTVIDE($A16);"";RECHERCHEV($A16;Meubles;2;FAUX)) | =SI(ESTVIDE($A16);"";RECHERCHEV($A16;Meubles;3;FAUX)) | =SI(ESTVIDE($A16);"";RECHERCHEV($A16;Meubles;4;FAUX)) | 2 | =SI(ESTVIDE(A16);"";D16*E16)
+AC007 | =SI(ESTVIDE($A17);"";RECHERCHEV($A17;Meubles;2;FAUX)) | =SI(ESTVIDE($A17);"";RECHERCHEV($A17;Meubles;3;FAUX)) | =SI(ESTVIDE($A17);"";RECHERCHEV($A17;Meubles;4;FAUX)) | 5 | =SI(ESTVIDE(A17);"";D17*E17)
+PL003 | =SI(ESTVIDE($A18);"";RECHERCHEV($A18;Meubles;2;FAUX)) | =SI(ESTVIDE($A18);"";RECHERCHEV($A18;Meubles;3;FAUX)) | =SI(ESTVIDE($A18);"";RECHERCHEV($A18;Meubles;4;FAUX)) | 2 | =SI(ESTVIDE(A18);"";D18*E18)
+E35: Total HT
+F35: =SOMME(F11:F34)
+E36: TVA
+F36: =F35*TVA_taux_normal
+E37: TTC
+F37: =F35+F36
+@B39
+Type meuble | Nombre de lignes de devis | Nombre de meubles | Total HT | Total TTC
+Accessoire | =NB.SI($C$11:$C$34;B40) | =SOMME.SI($C$11:$C$34;$B40;E$11:E$34) | =SOMME.SI($C$11:$C$34;$B40;F$11:F$34) | =E40*(1+TVA_taux_normal)
+Caisson | =NB.SI($C$11:$C$34;B41) | =SOMME.SI($C$11:$C$34;$B41;E$11:E$34) | =SOMME.SI($C$11:$C$34;$B41;F$11:F$34) | =E41*(1+TVA_taux_normal)
+Plan de travail | =NB.SI($C$11:$C$34;B42) | =SOMME.SI($C$11:$C$34;$B42;E$11:E$34) | =SOMME.SI($C$11:$C$34;$B42;F$11:F$34) | =E42*(1+TVA_taux_normal)
+Porte | =NB.SI($C$11:$C$34;B43) | =SOMME.SI($C$11:$C$34;$B43;E$11:E$34) | =SOMME.SI($C$11:$C$34;$B43;F$11:F$34) | =E43*(1+TVA_taux_normal)
+Total | =SOMME(C40:C43) | =SOMME(D40:D43) | =SOMME(E40:E43) | =SOMME(F40:F43)
+F5: =RECHERCHEV($F$4;Clients;3;FAUX)
+== Meubles
+@A1
+Référence | Désignation meuble | Type meuble | PV HT
+AC006 | Plinthe blanche | Accessoire | 15,00 €
+AC007 | Lot 4 Pieds réglables | Accessoire | 7,00 €
+CABA004 | Elément de base 2 tablettes | Caisson | 45,00 €
+CABL006 | Bloc tiroir Evier | Caisson | 120,00 €
+CACO007 | Colonne four | Caisson | 112,00 €
+CAMU006 | Elément faible profondeur 2 tablettes | Caisson | 32,00 €
+PL003 | Stratifié imitation granit noir | Plan de travail | 70,00 €
+PO009 | Porte laqué rouge | Porte | 15,00 €
+PO010 | Porte chêne clair | Porte | 22,00 €
+PL004 | Plan de travail chêne massif | Plan de travail | 180,00 €
+AC008 | Bouton de porte inox | Accessoire | 3,50 €
+== Clients
+@A1
+Numéro Client | Civilité | Nom | Adresse | CP Ville
+CELT0001 | M. | ELTABET Simon | 23 rue des Martyrs | 75018 Paris
+CTUZ0001 | Mme | TUZI Anna | 4 place Carnot | 94230 Cachan
+CDUR0002 | M. | DURAND Marc | 12 rue Haute | 92100 Boulogne
+== Paramètres
+A1: TVA_taux_normal
+B1: 20%

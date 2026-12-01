@@ -1,0 +1,46 @@
+-- title: Gestion de colonies de vacances (application no 4)
+-- ref: 18 | Chap. 2 · I. A. Application no 4
+-- nom: Tranche = A4:B8
+-- note: La zone A4:B8 est nommée Tranche. Total à payer = (tarif de base + acheminement) × (1 − réduction). Les noms des enfants sont inventés à partir de la ligne 15.
+J1: Colonies Juillet
+@A3
+Tranche | Tx de réduction |  | Centre | Thème | Age debut | Age limite | Datedebt | Datefin | Tarif Colo |  |  | Ville | Tarif Acheminement Paris
+1 | 50,0% |  | Hasparren | Eau | 14 | 17 | 01/07/2012 | 08/07/2012 | 850,00 € |  |  | Lyon | 150,00 €
+2 | 40,0% |  | Autrans | Chevaliers | 10 | 14 | 07/07/2012 | 14/07/2012 | 730,00 € |  |  | Nantes | 100,00 €
+3 | 30,0% |  | Orléans | Tennis | 9 | 14 | 09/07/2012 | 16/07/2012 | 650,00 € |  |  | Rennes | 150,00 €
+4 | 20,0% |  | Limoges | Cirque | 6 | 9 | 23/07/2012 | 29/07/2012 | 499,00 € |  |  | Toulouse | 200,00 €
+5 | 10,0% |  |  |  |  |  |  |  |  |  |  | Marseille | 230,00 €
+N10: STATS
+@A12
+Nom | Prénom | Age | Ville | Tranche | Centre | Acheminement (o/n) | tarif base | Acheminement | Réduction | Total A payer |  | Centre | nb enfants | Recette
+Claude | Didier | 7 | Paris | 1 | Limoges | non | =SI(ESTVIDE(F13);"";RECHERCHEV(F13;$D$4:$J$7;7;FAUX)) | =SI(G13="oui";RECHERCHEV(D13;$M$4:$N$8;2;FAUX);0) | =SI(ESTVIDE(E13);"";RECHERCHEV(E13;Tranche;2;FAUX)) | =SI(ESTVIDE(A13);"";(H13+I13)*(1-J13)) |  | Hasparren | =NB.SI($F$13:$F$21;M13) | =SOMME.SI($F$13:$F$21;M13;$K$13:$K$21)
+Laurent | Lisa | 12 | Nantes | 4 | Orléans | oui | =SI(ESTVIDE(F14);"";RECHERCHEV(F14;$D$4:$J$7;7;FAUX)) | =SI(G14="oui";RECHERCHEV(D14;$M$4:$N$8;2;FAUX);0) | =SI(ESTVIDE(E14);"";RECHERCHEV(E14;Tranche;2;FAUX)) | =SI(ESTVIDE(A14);"";(H14+I14)*(1-J14)) |  | Autrans | =NB.SI($F$13:$F$21;M14) | =SOMME.SI($F$13:$F$21;M14;$K$13:$K$21)
+Bonnet | Hugo | 15 | Lyon | 2 | Hasparren | oui | =SI(ESTVIDE(F15);"";RECHERCHEV(F15;$D$4:$J$7;7;FAUX)) | =SI(G15="oui";RECHERCHEV(D15;$M$4:$N$8;2;FAUX);0) | =SI(ESTVIDE(E15);"";RECHERCHEV(E15;Tranche;2;FAUX)) | =SI(ESTVIDE(A15);"";(H15+I15)*(1-J15)) |  | Orléans | =NB.SI($F$13:$F$21;M15) | =SOMME.SI($F$13:$F$21;M15;$K$13:$K$21)
+Garnier | Inès | 11 | Paris | 3 | Autrans | non | =SI(ESTVIDE(F16);"";RECHERCHEV(F16;$D$4:$J$7;7;FAUX)) | =SI(G16="oui";RECHERCHEV(D16;$M$4:$N$8;2;FAUX);0) | =SI(ESTVIDE(E16);"";RECHERCHEV(E16;Tranche;2;FAUX)) | =SI(ESTVIDE(A16);"";(H16+I16)*(1-J16)) |  | Limoges | =NB.SI($F$13:$F$21;M16) | =SOMME.SI($F$13:$F$21;M16;$K$13:$K$21)
+Faure | Léo | 8 | Rennes | 1 | Limoges | oui | =SI(ESTVIDE(F17);"";RECHERCHEV(F17;$D$4:$J$7;7;FAUX)) | =SI(G17="oui";RECHERCHEV(D17;$M$4:$N$8;2;FAUX);0) | =SI(ESTVIDE(E17);"";RECHERCHEV(E17;Tranche;2;FAUX)) | =SI(ESTVIDE(A17);"";(H17+I17)*(1-J17)) |  | Tranche | nb enfants | Recette
+M18: 1
+M19: 2
+M20: 3
+M21: 4
+M22: 5
+N18: =NB.SI(E$13:E$21;M18)
+N19: =NB.SI(E$13:E$21;M19)
+N20: =NB.SI(E$13:E$21;M20)
+N21: =NB.SI(E$13:E$21;M21)
+N22: =NB.SI(E$13:E$21;M22)
+O18: =SOMME.SI($E$13:$E$21;M18;$K$13:$K$21)
+O19: =SOMME.SI($E$13:$E$21;M19;$K$13:$K$21)
+O20: =SOMME.SI($E$13:$E$21;M20;$K$13:$K$21)
+O21: =SOMME.SI($E$13:$E$21;M21;$K$13:$K$21)
+O22: =SOMME.SI($E$13:$E$21;M22;$K$13:$K$21)
+G22: total
+H22: =SOMME(H13:H21)
+I22: =SOMME(I13:I21)
+J22: Total
+K22: =SOMME(K13:K21)
+M24: Px moyen
+M25: Px min
+M26: Px max
+N24: =MOYENNE(K13:K21)
+N25: =MIN(K13:K21)
+N26: =MAX(K13:K21)

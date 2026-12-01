@@ -1,0 +1,10 @@
+-- title: Montants HT et TTC, taux 2013 et 2014 (application no 3)
+-- ref: 15 | Chap. 1 · II. B. Application no 3
+-- note: Taux de TVA 2013 en B2, taux 2014 en C2.
+@A1
+ | 2013 | 2014
+Taux normal de TVA | 19,6% | 20%
+Prix unitaire HT | Quantité | Montant HT | Montant TTC en 2013 | Montant TTC en 2014
+15,90 € | 1 | =A4*B4
+45,50 € | 5 | =A5*B5
+12,30 € | 3 | =A6*B6

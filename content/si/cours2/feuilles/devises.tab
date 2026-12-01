@@ -1,0 +1,13 @@
+-- title: Suppléments chez Air Drome Provence (application no 2)
+-- ref: 13 | Chap. 1 · II. B. Application no 2
+-- note: Les taux de change sont sur la ligne 4, le tarif de base dans la colonne C.
+B2: Suppléments chez Air Drome Provence
+@C3
+Tarif de | Taux de change
+base | 0,85 | 1,08 | 0,98
+€ | £ | $ | FS
+@B6
+Bagages soute | 30,00
+Choix de siège | 15,00
+Wifi | 10,00
+Kit confort | 12,00

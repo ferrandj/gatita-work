@@ -1,0 +1,29 @@
+-- title: Résultats de la formation aux langues étrangères (application no 6)
+-- ref: 46 | Chap. 2 · II. D. Application no 6
+-- nom: Note_anglais = C13:C24
+-- nom: Note_espagnol = D13:D24
+-- nom: Taux_assiduité = E13:E24
+-- nom: Salaire_mensuel = F13:F24
+-- note: Reçu = anglais ≥ 12, espagnol ≥ 10 et assiduité ≥ 80 %. Prime = 10 % du salaire mensuel.
+B2: Résultats de la formation aux langues étrangères
+@B4
+Nombre de reçus
+Assiduité moyenne
+Assiduité moyenne des reçus
+Total des primes à verser
+Plus petite prime à verser
+Plus grande prime à verser
+@B12
+Salarié | Anglais | Espagnol | Taux assiduité | Salaire mensuel
+Mme Sylviane Dansault | 17 | 15 | 92% | 2 280 €
+M. Frédéric Chauvigne | 10 | 11 | 50% | 2 970 €
+Mme Solange Brohan | 16 | 10 | 100% | 2 110 €
+M. Clément Chassereau | 19 | 18 | 89% | 2 380 €
+Mlle Clara Bedier | 11 | 14 | 85% | 2 790 €
+M. Maxence Desvallon | 11 | 6 | 76% | 2 250 €
+M. Damien Maubert | 17 | 13 | 100% | 3 060 €
+Mlle Laurine Audoit | 14 | 8 | 72% | 2 570 €
+Mlle Margaux Guenault | 17 | 14 | 100% | 2 250 €
+Mme Sylvie Menochet | 14 | 9 | 38% | 2 130 €
+M. Rémi Cloarec | 19 | 14 | 84% | 2 690 €
+M. Noé Derouet | 18 | 11 | 81% | 2 350 €

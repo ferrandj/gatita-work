@@ -1,0 +1,15 @@
+-- title: Ventes mensuelles complétées au fil de l’eau (DECALER)
+-- ref: 35 | Chap. 2 · I. C. 4. DECALER
+-- note: Chaque mois, une nouvelle vente est ajoutée en bas de la colonne B (inventé pour s’entraîner).
+@A1
+Mois | Ventes
+janvier | 12 400
+février | 9 800
+mars | 15 200
+avril | 11 000
+mai | 13 600
+juin | 16 900
+D1: Total des ventes
+D2: Moyenne des ventes
+D3: Total des 3 derniers mois
+D4: Moyenne des 3 derniers mois

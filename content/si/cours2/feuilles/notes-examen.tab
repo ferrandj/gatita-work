@@ -1,0 +1,17 @@
+-- title: Notes à l’examen (INDEX et EQUIV)
+-- ref: 31 | Chap. 2 · I. C. 3. INDEX et EQUIV
+-- nom: Notes = C4:E7
+-- note: La zone C4:E7 est nommée Notes. Le prénom est saisi en C9, l’épreuve en C10.
+B2: Notes à l'examen
+@C3
+Anglais | Français | Mathématiques
+@B4
+Albertine | 12 | 14 | 16
+Bernard | 14 | 11 | 16
+Charles | 9 | 10 | 11
+Denise | 14 | 18 | 10
+B9: Prénom :
+C9: Bernard
+B10: Epreuve :
+C10: Mathématiques
+B11: Note :

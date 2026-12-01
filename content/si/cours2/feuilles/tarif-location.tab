@@ -1,0 +1,18 @@
+-- title: Tarif location de véhicules (INDEX et EQUIV approchée)
+-- ref: 32 | Chap. 2 · I. C. 3. INDEX et EQUIV
+-- nom: Tarif = D5:F8
+-- nom: Types = D4:F4
+-- note: Tarif = D5:F8, Types = D4:F4. Le kilométrage de la ligne est le palier « jusqu’à » : on prend la ligne inférieure ou égale.
+D2: Tarif location
+D3: Type de véhicule
+@C4
+ | Compact | Berline | Minibus
+50 | 35,28 | 45,04 | 61,95
+200 | 43,57 | 55,16 | 75,3
+500 | 51,11 | 65,35 | 85,73
+800 | 61,78 | 83,37 | 108,71
+C10: Type :
+D10: Compact
+C11: Kilométrage :
+D11: 220
+C12: Prix/journée :

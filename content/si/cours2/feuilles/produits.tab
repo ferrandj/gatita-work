@@ -1,0 +1,14 @@
+-- title: Base produits (RECHERCHEX)
+-- ref: 33 | Chap. 2 · I. C. 4. RECHERCHEX
+-- note: Le code produit est saisi en B7.
+@A1
+Produit | Libellé | Prix | Durée Vie | Taux TVA | Protocole | Audio
+P001 | Ecran 15' | 120 € | 3 ans | 20% | POP | MP3
+F004 | Ecran 18' | 180 € | 2ans | 20% | POP | MP3
+P003 | Ecran 21' | 240 € | 4ans | 10% | STMP | MP4
+A7: Code produit
+B7: P001
+A8: Caractéristiques
+A10: Libellé cherché
+B10: Ecran 21'
+A11: Code trouvé

@@ -1,0 +1,20 @@
+-- title: Planning mensuel (week-ends)
+-- ref: 65 | Chap. 4 · I. A. 4. Application no 8
+-- note: Les jours d’avril 2024 sont en colonne A (le 01/04/2024 est un lundi).
+A1: Jour
+B1: Week-end ?
+@A2
+01/04/2024
+02/04/2024
+03/04/2024
+04/04/2024
+05/04/2024
+06/04/2024
+07/04/2024
+08/04/2024
+09/04/2024
+10/04/2024
+11/04/2024
+12/04/2024
+13/04/2024
+14/04/2024

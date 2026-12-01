@@ -1,0 +1,25 @@
+-- title: Fiche salarié (mégaformule)
+-- ref: 51 | Chap. 3 · I. B. L’élaboration de mégaformules
+-- nom: Salaries = Salaries!A2:D15
+-- note: Le numéro du salarié est saisi en A4 de la feuille Saisie ; les données sont dans la feuille Salaries (zone A2:D15 nommée Salaries). Les salariés sont inventés.
+== Saisie
+@A3
+Numéro | Nom | Chiffre d'affaires | Profil
+S104
+== Salaries
+@A1
+Numéro | Nom | CA réalisé | Profil
+S101 | Arnaud | 182 000 | Senior
+S102 | Benoît | 95 500 | Junior
+S103 | Carpentier | 143 200 | Confirmé
+S104 | Delmas | 210 750 | Senior
+S105 | Etienne | 76 300 | Junior
+S106 | Fabre | 158 900 | Confirmé
+S107 | Gautier | 121 400 | Confirmé
+S108 | Hamel | 99 800 | Junior
+S109 | Imbert | 187 600 | Senior
+S110 | Jacquet | 134 000 | Confirmé
+S111 | Klein | 88 200 | Junior
+S112 | Lambert | 201 300 | Senior
+S113 | Marchand | 112 700 | Confirmé
+S114 | Noël | 69 900 | Junior

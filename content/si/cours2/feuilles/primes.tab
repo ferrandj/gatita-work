@@ -1,0 +1,10 @@
+-- title: Primes selon l’appréciation (application no 3 suite)
+-- ref: 23 | Chap. 2 · I. B. 1. SI imbriqués
+-- note: Salaire de base en colonne B, appréciation en colonne C. Primes : Excellent 20 %, Bon 10 %, Moyen 5 %, Médiocre 0 %.
+@A2
+Salarié | Salaire de base | Appréciation | Prime
+Durand | 2 000 € | Bon
+Martin | 2 400 € | Excellent
+Petit | 1 900 € | Moyen
+Leroy | 2 100 € | Médiocre
+Moreau | 2 600 € | Excellent
