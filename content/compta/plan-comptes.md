@@ -387,3 +387,23 @@ Format : « numéro | intitulé ». Sert à afficher le nom du compte tapé dans
 5122 | Banques – Cartes de crédit en attente de débit
 6225 | Rémunérations d’affacturage
 6419 | Avantages en nature (sens contraire)
+6037 | Variation des stocks de marchandises
+6031 | Variation des stocks de matières premières (et fournitures)
+71331 | Variation des produits en cours
+71345 | Variation des prestations de services en cours
+71355 | Variation des stocks de produits finis
+7133 | Variation des en-cours de production de biens
+7134 | Variation des en-cours de production de services
+6811 | Dotations aux amortissements des immobilisations incorporelles et corporelles
+6816 | Dotations aux dépréciations des immobilisations incorporelles et corporelles
+6817 | Dotations aux dépréciations des actifs circulants
+7811 | Reprises sur amortissements des immobilisations incorporelles et corporelles
+7816 | Reprises sur dépréciations des immobilisations incorporelles et corporelles
+7817 | Reprises sur dépréciations des actifs circulants
+28154 | Amortissements du matériel industriel
+2813 | Amortissements des constructions
+28183 | Amortissements du matériel de bureau et informatique
+28182 | Amortissements du matériel de transport
+29154 | Dépréciations du matériel industriel
+2911 | Dépréciations des terrains
+2907 | Dépréciations du fonds commercial
