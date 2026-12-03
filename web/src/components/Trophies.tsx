@@ -29,8 +29,11 @@ export function Trophies(): ReactNode {
           <button type="button" className="btn ghost" onClick={() => setSel(null)}>Fermer</button>
         </aside>
       )}
+      {[...new Set(defs.map((d) => d.group))].map((g) => (
+      <section key={g} className="stack">
+      <h2>{g}</h2>
       <div className="ach-fams">
-        {[...fams.values()].map((tiers) => (
+        {[...fams.values()].filter((t) => t[0].group === g).map((tiers) => (
           <article key={tiers[0].family} className="ach-fam">
             <div className="ach-ft"><b>{tiers[0].icon} {tiers[0].famName}</b><small>{tiers.filter((d) => data.ach[d.id]).length}/{tiers.length}</small></div>
             <div className="ach-tiers">
@@ -44,6 +47,8 @@ export function Trophies(): ReactNode {
           </article>
         ))}
       </div>
+      </section>
+      ))}
     </div>
   );
 }

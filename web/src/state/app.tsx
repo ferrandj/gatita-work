@@ -86,8 +86,13 @@ export function AppProvider({ boot, sync, children }: { boot: Data; sync: Sync; 
     if (!fresh.length) return;
     const today = dayOf();
     update((d) => { for (const f of fresh) if (!d.ach[f.id]) d.ach[f.id] = today; });
-    setQueue((q) => [...q, ...fresh]);
-  }, [defs, data, update]);
+    // many at once (new medals already earned by past progress): celebrate the finest only, list the rest in a toast
+    if (fresh.length > 3) {
+      const best = fresh.reduce((a, b) => (b.rank > a.rank ? b : a));
+      setQueue((q) => [...q, best]);
+      toast({ icon: '🏆', title: `${fresh.length} nouveaux succès débloqués !`, body: 'Va les voir dans Succès.' });
+    } else setQueue((q) => [...q, ...fresh]);
+  }, [defs, data, update, toast]);
 
   const celebrating = queue[0] || null;
   useEffect(() => {

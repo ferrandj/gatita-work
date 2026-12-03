@@ -3,7 +3,7 @@
 Application auto-hébergée pour **réviser ses cours pas à pas** : leçons courtes tirées du cours, exercices corrigés
 (QCM, requêtes SQL à taper et corrigées automatiquement, morceaux à remettre dans l’ordre, textes à trous, exercices
 corrigés), le **PDF du cours consultable dans l’app** (ouvert à la bonne page, passage surligné), et des **succès** avec
-une petite musique.
+une petite musique (médailles générales, par type d’exercice, et pour chaque matière, cours et devoir).
 
 - Matière → cours → chapitre → leçons ou exercices, ou **exercices au hasard** (chapitre, cours, matière ou tout).
 - Chaque explication, exercice et correction a un lien 📖 vers l’endroit exact du cours.

@@ -21,3 +21,11 @@ les fichiers modifiés et dans le message de commit.
 Le contenu (leçons, exercices, bases d’exemple) est en fichiers texte dans `content/`, format décrit dans `CONTENT.md`.
 Tout doit venir du cours, avec une `ref` (page, partie, passage exact). Vérifier avec `cd web && npm test`, et avec le PDF :
 `GATITA_PDF=chemin/du/cours.pdf npx vitest run src/content/anchors.test.ts --environment node`.
+
+## Succès (trophées)
+
+Les succès sont dans `web/src/lib/achievements.ts`. Chaque matière, chaque cours et chaque devoir (chapitre dont le titre
+commence par « Devoir ») reçoit automatiquement ses médailles, ainsi que chaque type d’exercice présent dans le contenu.
+À chaque nouveau cours, nouvelle matière, nouveau devoir ou nouveau type d’exercice : vérifier que ses trophées
+apparaissent (`npx vitest run src/lib/achievements.test.ts`) et, si c’est pertinent, en ajouter de nouveaux (par
+exemple une famille pour un nouveau type d’exercice qui n’en a pas encore).
