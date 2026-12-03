@@ -14,7 +14,9 @@ une petite musique.
   (les opérations courantes : TVA, achats et ventes, paie, investissements, trésorerie, devises : 15 leçons,
   182 exercices dont 116 écritures) et **cours 3** (les opérations d’inventaire : stocks, amortissements, dépréciations,
   provisions, régularisations, devises, cessions : 11 leçons, 182 exercices dont 91 écritures), avec les exercices des
-  livrets d’applications et des séries d’entraînement.
+  livrets d’applications et des séries d’entraînement ; *Fondamentaux du droit*, **cours 1** (le droit et ses sources,
+  la résolution des litiges, la preuve : 20 leçons, 156 exercices, avec les cas du livret d’applications, les exercices
+  autocorrigés et le devoir 1 et son corrigé).
 - Outre le PDF du cours, chaque cours peut avoir ses autres PDF (livret d’applications, devoir, corrigé) : les liens 📒
   y mènent directement, et on les envoie dans *Réglages → PDF des cours*.
 - Installable sur Android comme une application (PWA), fonctionne hors ligne, progression enregistrée sur le NAS.
