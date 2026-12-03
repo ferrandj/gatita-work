@@ -368,3 +368,9 @@ Format : « numéro | intitulé ». Sert à afficher le nom du compte tapé dans
 7088 | Autres produits d’activités annexes (cessions d’approvisionnements…)
 7091 | Rabais, remises et ristournes accordés sur ventes de produits finis
 7097 | Rabais, remises et ristournes accordés sur ventes de marchandises
+4012 | Fournisseurs – Demandes d’acomptes
+4112 | Clients – Demandes d’acomptes
+6312 | Taxe d’apprentissage
+6335 | Versements libératoires ouvrant droit à l’exonération de la taxe d’apprentissage
+6581 | Pénalités sur marchés et dédits payés sur achats et ventes
+7581 | Dédits et pénalités perçus sur achats et ventes
