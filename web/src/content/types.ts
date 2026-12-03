@@ -24,6 +24,8 @@ interface ExBase {
   /** Explanation shown with the correction. Mini-markdown. */
   explain: string;
   ref: Ref;
+  /** Other places to look at (the booklet, the homework, its correction…), shown with the correction. */
+  see?: Ref[];
   /** 1 = découverte, 2 = application, 3 = examen */
   level?: 1 | 2 | 3;
 }
@@ -84,7 +86,7 @@ export interface ClasseEx extends ExBase { type: 'classe'; categories: string[];
 
 export type Exercise = QcmEx | OrderEx | FillEx | SqlEx | OpenEx | FormuleEx | EcritureEx | CalculEx | ClasseEx;
 
-export type Step = { kind: 'learn'; title: string; body: string; ref: Ref } | { kind: 'ex'; ex: Exercise };
+export type Step = { kind: 'learn'; title: string; body: string; ref: Ref; see?: Ref[] } | { kind: 'ex'; ex: Exercise };
 
 export interface Lesson { id: string; title: string; summary: string; steps: Step[] }
 

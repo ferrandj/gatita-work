@@ -252,6 +252,7 @@ function LessonPlayer({ lesson }: { lesson: Lesson }): ReactNode {
           <h2>{step.title}</h2>
           <Md src={step.body} />
           <RefLink r={step.ref} course={course} />
+          {step.see?.map((r, i) => <RefLink key={i} r={r} course={course} />)}
           <div className="row end">
             <button type="button" className="btn big" onClick={() => next()}>{i + 1 < total ? 'J’ai compris →' : 'Terminer'}</button>
           </div>

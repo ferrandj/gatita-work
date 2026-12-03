@@ -51,7 +51,7 @@ const TYPES: Record<string, Exercise['type'] | 'cours'> = {
   ecriture: 'ecriture', 'écriture': 'ecriture', journal: 'ecriture', calcul: 'calcul', classe: 'classe', classement: 'classe'
 };
 
-interface Block { kind: Exercise['type'] | 'cours'; arg: string; fields: Record<string, string>; sections: Record<string, string>; body: string; line: number }
+interface Block { kind: Exercise['type'] | 'cours'; arg: string; fields: Record<string, string>; see: string[]; sections: Record<string, string>; body: string; line: number }
 
 /** Splits a file body into ::: blocks. */
 function blocks(body: string, firstLine: number, file: string, errors: ParseError[]): Block[] {
@@ -75,11 +75,12 @@ function blocks(body: string, firstLine: number, file: string, errors: ParseErro
     if (!kind) { errors.push({ file, line: firstLine + start, message: `Type de bloc inconnu « ${head[1]} »` }); continue; }
     // fields: "key: value" lines at the top
     const fields: Record<string, string> = {};
+    const see: string[] = [];
     let j = 0;
-    const FIELD = /^(ref|niveau|base|ordonne|feuille|cellule|recopie|onglet)\s*:\s*(.*)$/i;
+    const FIELD = /^(ref|voir|niveau|base|ordonne|feuille|cellule|recopie|onglet)\s*:\s*(.*)$/i;
     while (j < inner.length && FIELD.test(inner[j])) {
       const m = FIELD.exec(inner[j]) as RegExpExecArray;
-      fields[m[1].toLowerCase()] = m[2].trim();
+      if (m[1].toLowerCase() === 'voir') see.push(m[2].trim()); else fields[m[1].toLowerCase()] = m[2].trim();
       j++;
     }
     const rest = inner.slice(j);
@@ -93,12 +94,20 @@ function blocks(body: string, firstLine: number, file: string, errors: ParseErro
       if (cur) buf.push(l); else free.push(l);
     }
     flush();
-    out.push({ kind, arg: head[2].trim(), fields, sections, body: free.join('\n').trim(), line: firstLine + start });
+    out.push({ kind, arg: head[2].trim(), fields, see, sections, body: free.join('\n').trim(), line: firstLine + start });
   }
   return out;
 }
 
 const lines = (s = ''): string[] => s.split('\n').map((l) => l.replace(/^\s*[-*]\s+/, '').trim()).filter(Boolean);
+
+function seeRefs(b: Block, file: string, errors: ParseError[]): Ref[] {
+  return b.see.flatMap((v) => {
+    const r = parseRef(v);
+    if (!r) errors.push({ file, line: b.line, message: `${b.arg} : « voir: ${v} » invalide` });
+    return r ? [r] : [];
+  });
+}
 
 function toExercise(b: Block, file: string, errors: ParseError[]): Exercise | null {
   const err = (message: string): null => { errors.push({ file, line: b.line, message: `${b.arg || '(sans id)'} : ${message}` }); return null; };
@@ -111,7 +120,8 @@ function toExercise(b: Block, file: string, errors: ParseError[]): Exercise | nu
   const explain = b.sections.explication || '';
   if (!explain) return err('== explication manquante');
   const lv = Number(b.fields.niveau);
-  const base = { id, q, explain, ref, ...(lv >= 1 && lv <= 3 ? { level: lv as 1 | 2 | 3 } : {}) };
+  const see = seeRefs(b, file, errors);
+  const base = { id, q, explain, ref, ...(see.length ? { see } : {}), ...(lv >= 1 && lv <= 3 ? { level: lv as 1 | 2 | 3 } : {}) };
   switch (b.kind) {
     case 'qcm': {
       const raw = (b.sections.choix || '').split('\n').filter((l) => /^\s*-\s*\[[ xX]\]/.test(l));
@@ -196,7 +206,8 @@ function parseLessonFile(file: string, text: string, errors: ParseError[]): { le
       const ref = b.fields.ref ? parseRef(b.fields.ref) : null;
       if (!ref) { errors.push({ file, line: b.line, message: `cours « ${b.arg} » : ref manquante ou invalide` }); continue; }
       if (!b.body) { errors.push({ file, line: b.line, message: `cours « ${b.arg} » : texte vide` }); continue; }
-      steps.push({ kind: 'learn', title: b.arg || 'À retenir', body: b.body, ref });
+      const see = seeRefs(b, file, errors);
+      steps.push({ kind: 'learn', title: b.arg || 'À retenir', body: b.body, ref, ...(see.length ? { see } : {}) });
     } else {
       const ex = toExercise(b, file, errors);
       if (ex) steps.push({ kind: 'ex', ex });
@@ -308,6 +319,7 @@ export function parseContent(files: Files): Content {
     for (const e of [...ch.lessons.flatMap((l) => l.steps.flatMap((st) => (st.kind === 'ex' ? [st.ex] : []))), ...ch.exercises]) {
       if (e.type === 'sql' && !dbs[e.db]) errors.push({ file: ch.id, line: 0, message: `${e.id} : base « ${e.db} » introuvable` });
       if (e.type === 'formule' && !sheets[e.feuille]) errors.push({ file: ch.id, line: 0, message: `${e.id} : feuille « ${e.feuille} » introuvable` });
+      for (const r of e.see || []) if (r.doc && !c.docs?.some((d) => d.key === r.doc)) errors.push({ file: ch.id, line: 0, message: `${e.id} : voir « ${r.doc}: » inconnu` });
       if (e.ref.doc && !c.docs?.some((d) => d.key === e.ref.doc)) errors.push({ file: ch.id, line: 0, message: `${e.id} : ref vers « ${e.ref.doc}: » mais le cours n’a pas de « doc-${e.ref.doc} »` });
     }
     for (const l of ch.lessons) for (const st of l.steps) {

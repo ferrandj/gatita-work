@@ -35,6 +35,7 @@ documents de synthèse établis à partir de la balance (p. 111).
 
 ::: cours Présentation et rôle de contrôle
 ref: 112 | Chap. 6 · Section 3. I. B. La présentation du document | tous les comptes
+voir: corrige:5 | Corrigé du devoir 1 · Balance à 6 colonnes | Balance générale au 31/07/2026
 La balance reprend **tous les comptes du grand livre**, dans l’ordre du plan de comptes. Présentations :
 
 - **4 colonnes** : mouvements débit et crédit, soldes débiteurs et créditeurs ;

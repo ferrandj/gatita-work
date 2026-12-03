@@ -121,6 +121,8 @@ produits finis. La librairie revend les livres en l’état.
 
 ::: cours LA MARÉE FRATERNELLE : le capital
 ref: 61 | Chap. 4 · Section 1. I. B. Illustration | Les deux frères
+voir: devoir:1 | Devoir 1 · Dossier 1 (calcul du capital) | Calculez le capital de l’entreprise
+voir: corrige:1 | Corrigé du devoir 1 · Dossier 1 | Capital = (50 000 + 14 000 + 9 000 + 1 000)
 Le fil rouge du cours : Théophile et Simon Le Bar créent la SARL **LA MARÉE FRATERNELLE** (négoce de poissons, activité
 commerciale). Chacun apporte **50 000 €**, déposés sur le compte bancaire de la société.
 

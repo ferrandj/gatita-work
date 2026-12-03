@@ -122,6 +122,8 @@ personnel, valeur d’une marque…) échappe en grande partie à la comptabilit
 
 ::: cours Coût historique, prudence, non-compensation
 ref: 52 | Chap. 3 · Section 2. II. B. 1. La convention du coût historique | les biens acquis à titre
+voir: ap:23 | Livret · Application 4, question 7 | Comprendre l’importance des règles comptables
+voir: corrige:3 | Corrigé du devoir 1 · Dossier 2 | Le principe de permanence des méthodes interdit
 **Coût historique** : à leur entrée dans le patrimoine, les biens sont enregistrés :
 
 - achetés → à leur **coût d’acquisition** ;

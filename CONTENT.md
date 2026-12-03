@@ -52,6 +52,9 @@ ref: 79 | Chap. 4 · I. A. Le SELECT | L’instruction SELECT permet la projecti
 Pour viser un autre PDF du cours (déclaré par `doc-ap:` dans `course.md`), on préfixe la page par sa clé :
 `ref: ap:21 | Application 4 · 1. Notion de période | Quel est le principe comptable` (page 21 du fichier PDF du livret).
 
+D’autres liens peuvent s’ajouter sous la `ref`, un par ligne `voir:` (même format) : ils s’affichent avec l’explication
+ou avec la correction. Ex. `voir: corrige:4 | Corrigé du devoir 1 · Question 11 | 0,5 point par date`.
+
 ### Explication de cours
 
 ```

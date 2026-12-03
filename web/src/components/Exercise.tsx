@@ -87,6 +87,7 @@ export function Exercise({ ex, course, onNext, nextLabel = 'Continuer' }: { ex: 
           {ex.type === 'qcm' && (<><h4>Bonne(s) réponse(s)</h4><ul>{(Array.isArray(ex.answer) ? ex.answer : [ex.answer]).map((i) => <li key={i}>{ex.choices[i]}</li>)}</ul></>)}
           <Md src={ex.explain} className="explain" />
           <RefLink r={ex.ref} course={course} />
+          {ex.see?.map((r, i) => <RefLink key={i} r={r} course={course} />)}
           {ex.type === 'open' && !result && (
             <div className="row selfcheck">
               <span>Ta réponse était…</span>

@@ -6,6 +6,8 @@ summary: La méthode, et les 12 opérations d’octobre de la SA IMPRIMA, une pa
 
 ::: cours La méthode, en 4 questions
 ref: 108 | Chap. 6 · Section 2. Exercice 3 SA Imprima (remarques) | L’enregistrement d’un achat ou d’une vente se fait toujours en deux temps
+voir: ap:29 | Livret · Application 5, question 4 (Beaulivres) | même si le paiement est effectué
+voir: corrige:4 | Corrigé du devoir 1 · Question 11 | 0,5 point par date
 Pour chaque opération :
 
 1. **Quels éléments du patrimoine** (ou quelles charges / quels produits) sont touchés ? → les **comptes**.

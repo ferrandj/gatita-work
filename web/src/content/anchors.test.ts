@@ -18,8 +18,8 @@ const any = Object.keys(process.env).some((k) => k.startsWith('GATITA_PDF'));
 describe.skipIf(!any)('anchors in the course PDFs', () => {
   loadRepoContent();
   const refs: { id: string; pdf: string; ref: Ref }[] = [];
-  for (const l of allLessons()) l.steps.forEach((s, i) => { if (s.kind === 'learn') refs.push({ id: `${l.id}#${i}`, pdf: pdfOf(locate(l.id)!.course.id, s.ref), ref: s.ref }); });
-  for (const e of allExercises()) refs.push({ id: e.id, pdf: pdfOf(locate(e.id)!.course.id, e.ref), ref: e.ref });
+  for (const l of allLessons()) l.steps.forEach((s, i) => { if (s.kind === 'learn') for (const r of [s.ref, ...(s.see || [])]) refs.push({ id: `${l.id}#${i}`, pdf: pdfOf(locate(l.id)!.course.id, r), ref: r }); });
+  for (const e of allExercises()) for (const r of [e.ref, ...(e.see || [])]) refs.push({ id: e.id, pdf: pdfOf(locate(e.id)!.course.id, r), ref: r });
 
   it('finds every anchor on its page', async () => {
     const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
