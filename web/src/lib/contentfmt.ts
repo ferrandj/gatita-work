@@ -1,12 +1,14 @@
 import type { Chapter, Course, Exercise, Lesson, Ref, Step, Subject } from '../content/types';
 import type { SampleDb } from '../content/types';
 import { parseAddr, parseArea, parseFormula, parseSheetFile, type SheetFile } from './tableur';
+import { parseAccounts, parseArticles, parseFields, parseItems } from './compta';
 
 /**
  * Reads the course content from plain text files (see CONTENT.md at the root of the repository).
  *
  *   content/<matière>/subject.md                 front matter: id, title, short, color, icon, order
- *   content/<matière>/<cours>/course.md          front matter: id, num, title, pdf
+ *   content/<matière>/<cours>/course.md          front matter: id, num, title, pdf, doc-<clé>: <pdf> | <titre>
+ *   content/<matière>/plan-comptes.md            front matter "type: comptes", then "101 | Capital" lines
  *   content/<matière>/<cours>/bases/<id>.sql     sample database (header lines "-- title:", "-- ref:", "-- note:", "-- schema:")
  *   content/<matière>/<cours>/<chapitre>/chapter.md   front matter: id, num, title, page, soon
  *   content/<matière>/<cours>/<chapitre>/*.md    one lesson per file (front matter id, title, summary),
@@ -38,13 +40,15 @@ function frontMatter(text: string): Raw {
 
 export function parseRef(v: string): Ref | null {
   const [p, section = '', anchor = ''] = v.split('|').map((s) => s.trim());
-  const page = Number(p.replace(/^p\.?\s*/i, ''));
+  const d = /^([a-z][\w-]*)\s*:\s*(.*)$/i.exec(p);
+  const page = Number((d ? d[2] : p).replace(/^p\.?\s*/i, ''));
   if (!Number.isInteger(page) || page < 1) return null;
-  return { page, section, ...(anchor ? { anchor } : {}) };
+  return { page, section, ...(anchor ? { anchor } : {}), ...(d ? { doc: d[1].toLowerCase() } : {}) };
 }
 
 const TYPES: Record<string, Exercise['type'] | 'cours'> = {
-  cours: 'cours', formule: 'formule', qcm: 'qcm', sql: 'sql', ordre: 'order', order: 'order', trous: 'fill', fill: 'fill', corrige: 'open', 'corrigé': 'open', open: 'open'
+  cours: 'cours', formule: 'formule', qcm: 'qcm', sql: 'sql', ordre: 'order', order: 'order', trous: 'fill', fill: 'fill', corrige: 'open', 'corrigé': 'open', open: 'open',
+  ecriture: 'ecriture', 'écriture': 'ecriture', journal: 'ecriture', calcul: 'calcul', classe: 'classe', classement: 'classe'
 };
 
 interface Block { kind: Exercise['type'] | 'cours'; arg: string; fields: Record<string, string>; sections: Record<string, string>; body: string; line: number }
@@ -162,6 +166,23 @@ function toExercise(b: Block, file: string, errors: ParseError[]): Exercise | nu
         ...(b.sections.indice ? { hint: b.sections.indice } : {})
       };
     }
+    case 'ecriture': {
+      const r = parseArticles(b.sections.solution || '');
+      if (r.error) return err('== solution : ' + r.error);
+      return { ...base, type: 'ecriture', articles: r.articles, ...(b.sections.indice ? { hint: b.sections.indice } : {}) };
+    }
+    case 'calcul': {
+      const r = parseFields(b.sections.reponses || b.sections.reponse || '');
+      if (r.error) return err('== reponses : ' + r.error);
+      return { ...base, type: 'calcul', fields: r.fields, ...(b.sections.indice ? { hint: b.sections.indice } : {}) };
+    }
+    case 'classe': {
+      const categories = lines(b.sections.categories);
+      if (categories.length < 2) return err('== categories : au moins 2, une par ligne');
+      const r = parseItems(b.sections.elements || '', categories);
+      if (r.error) return err('== elements : ' + r.error);
+      return { ...base, type: 'classe', categories, items: r.items };
+    }
     default: return null;
   }
 }
@@ -206,7 +227,7 @@ export function parseDb(file: string, text: string, errors: ParseError[]): Sampl
   return { id, title: head.title || id, ref: { page: ref.page, section: ref.section }, schema: schema.join('\n'), ...(head.note ? { note: head.note } : {}), sql: text };
 }
 
-export interface Content { subjects: Subject[]; dbs: Record<string, SampleDb>; sheets: Record<string, SheetFile>; errors: ParseError[] }
+export interface Content { subjects: Subject[]; dbs: Record<string, SampleDb>; sheets: Record<string, SheetFile>; accounts: Record<string, string>; errors: ParseError[] }
 
 const num = (v: string | undefined, d = 0): number => (Number.isFinite(Number(v)) && v !== undefined && v !== '' ? Number(v) : d);
 const yes = (v?: string): boolean => /^(oui|yes|true|1)$/i.test(v || '');
@@ -216,6 +237,7 @@ export function parseContent(files: Files): Content {
   const errors: ParseError[] = [];
   const dbs: Record<string, SampleDb> = {};
   const sheets: Record<string, SheetFile> = {};
+  const accounts: Record<string, string> = {};
   const paths = Object.keys(files).sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
   const dirOf = (p: string): string => p.split('/').slice(0, -1).join('/');
   const subjects: (Subject & { order: number; dir: string })[] = [];
@@ -231,7 +253,11 @@ export function parseContent(files: Files): Content {
     } else if (name === 'course.md') {
       const { meta } = frontMatter(files[p]);
       if (!meta.id || !meta.title) { errors.push({ file: p, line: 1, message: 'cours : il faut id et title' }); continue; }
-      courses.push({ id: meta.id, num: num(meta.num, 1), title: meta.title, pdf: meta.pdf || meta.id, chapters: [], dir: dirOf(p) });
+      const docs = Object.entries(meta).filter(([k]) => k.startsWith('doc-')).map(([k, v]) => {
+        const [pdf, title = ''] = v.split('|').map((x) => x.trim());
+        return { key: k.slice(4), pdf, title: title || pdf };
+      });
+      courses.push({ id: meta.id, num: num(meta.num, 1), title: meta.title, pdf: meta.pdf || meta.id, ...(docs.length ? { docs } : {}), chapters: [], dir: dirOf(p) });
     } else if (name === 'chapter.md') {
       const { meta } = frontMatter(files[p]);
       if (!meta.id || !meta.title) { errors.push({ file: p, line: 1, message: 'chapitre : il faut id et title' }); continue; }
@@ -247,6 +273,8 @@ export function parseContent(files: Files): Content {
   for (const p of paths) {
     const name = p.split('/').pop() as string;
     if (!name.endsWith('.md') || ['subject.md', 'course.md', 'chapter.md'].includes(name) || name.toUpperCase() === 'README.MD') continue;
+    const fm = frontMatter(files[p]);
+    if ((fm.meta.type || '').toLowerCase() === 'comptes') { Object.assign(accounts, parseAccounts(fm.body)); continue; }
     const ch = chapters.find((c) => c.dir === dirOf(p));
     if (!ch) { errors.push({ file: p, line: 1, message: 'fichier hors d’un dossier de chapitre (il manque chapter.md ?)' }); continue; }
     const r = parseLessonFile(p, files[p], errors);
@@ -280,7 +308,11 @@ export function parseContent(files: Files): Content {
     for (const e of [...ch.lessons.flatMap((l) => l.steps.flatMap((st) => (st.kind === 'ex' ? [st.ex] : []))), ...ch.exercises]) {
       if (e.type === 'sql' && !dbs[e.db]) errors.push({ file: ch.id, line: 0, message: `${e.id} : base « ${e.db} » introuvable` });
       if (e.type === 'formule' && !sheets[e.feuille]) errors.push({ file: ch.id, line: 0, message: `${e.id} : feuille « ${e.feuille} » introuvable` });
+      if (e.ref.doc && !c.docs?.some((d) => d.key === e.ref.doc)) errors.push({ file: ch.id, line: 0, message: `${e.id} : ref vers « ${e.ref.doc}: » mais le cours n’a pas de « doc-${e.ref.doc} »` });
+    }
+    for (const l of ch.lessons) for (const st of l.steps) {
+      if (st.kind === 'learn' && st.ref.doc && !c.docs?.some((d) => d.key === st.ref.doc)) errors.push({ file: ch.id, line: 0, message: `${l.id} : ref vers « ${st.ref.doc}: » inconnue` });
     }
   }
-  return { subjects: subjects.map(({ dir: _d, order: _o, ...s }) => s), dbs, sheets, errors };
+  return { subjects: subjects.map(({ dir: _d, order: _o, ...s }) => s), dbs, sheets, accounts, errors };
 }

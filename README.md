@@ -9,7 +9,9 @@ une petite musique.
 - Chaque explication, exercice et correction a un lien 📖 vers l’endroit exact du cours.
 - Contenu actuel : *Système d’information de gestion*, **cours 1** (les données, SQL pour débutant : 36 leçons, 447 exercices
   dont 219 requêtes SQL) et **cours 2** (le tableur : 24 leçons, 213 exercices dont 123 formules calculées par un mini-tableur
-  intégré, qui vérifie aussi la recopie et les $).
+  intégré, qui vérifie aussi la recopie et les $) ; *Comptabilité*, **cours 1** (la modélisation comptable : 22 leçons,
+  372 exercices dont 95 écritures au journal corrigées automatiquement, avec les exercices du livret d’applications et
+  des séries d’entraînement inspirées de celui-ci).
 - Installable sur Android comme une application (PWA), fonctionne hors ligne, progression enregistrée sur le NAS.
 
 Serveur en **Rust** (axum, aucune base externe), interface React, requêtes SQL exécutées dans le navigateur (SQLite
@@ -39,7 +41,7 @@ menu ⋮ → *Ajouter à l’écran d’accueil* / *Installer l’application*.
 data/
   state.json        la progression (exercices, leçons, succès, réglages)
   backups/          copies automatiques (au plus une par minute pendant les révisions, 60 dernières + une par jour)
-  pdf/si-c1.pdf     le PDF de chaque cours (jamais publié, reste sur le NAS)
+  pdf/si-c1.pdf     le PDF de chaque cours (jamais publié, reste sur le NAS), et du livret d’applications
   content/          (facultatif) leçons et exercices en plus, même format que content/
 ```
 

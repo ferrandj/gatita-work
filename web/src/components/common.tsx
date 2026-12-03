@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Ref } from '../content/types';
-import { locate, findCourse } from '../content';
+import { locate, findCourse, pdfOf } from '../content';
 import { href } from '../lib/route';
 import { useApp } from '../state/app';
 import { METALS, type Def } from '../lib/achievements';
@@ -9,11 +9,13 @@ import { METALS, type Def } from '../lib/achievements';
 export function RefLink({ r, course, compact }: { r: Ref; course: string; compact?: boolean }): ReactNode {
   const { update, openPdf } = useApp();
   const c = findCourse(course)?.course;
+  const pdf = pdfOf(course, r);
+  const doc = r.doc ? c?.docs?.find((d) => d.key === r.doc) : undefined;
   return (
-    <a className="ref" href={href.pdf(course, r.page, r.anchor)} title="Ouvrir le cours à ce passage"
-      onClick={(e) => { e.preventDefault(); update((d) => { d.counters.pdf++; }); openPdf({ course, page: r.page, q: r.anchor }); }}>
-      <span aria-hidden="true">📖</span>
-      <span>{compact ? '' : `Cours ${c?.num ?? ''} · `}p. {r.page} · {r.section}</span>
+    <a className="ref" href={href.pdf(pdf, r.page, r.anchor)} title={doc ? `Ouvrir « ${doc.title} » à ce passage` : 'Ouvrir le cours à ce passage'}
+      onClick={(e) => { e.preventDefault(); update((d) => { d.counters.pdf++; }); openPdf({ course: pdf, page: r.page, q: r.anchor }); }}>
+      <span aria-hidden="true">{doc ? '📒' : '📖'}</span>
+      <span>{compact ? '' : doc ? `${doc.title} · ` : `Cours ${c?.num ?? ''} · `}p. {r.page} · {r.section}</span>
     </a>
   );
 }

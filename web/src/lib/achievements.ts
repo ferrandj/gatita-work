@@ -8,7 +8,7 @@ import { dayOf, dayStreaks, solved, type Data } from './progress';
 
 export interface Stats {
   lessonsDone: number; lessonsTotal: number; perfect: number;
-  solved: number; exTotal: number; sqlSolved: number; sqlTotal: number; fxSolved: number; fxTotal: number;
+  solved: number; exTotal: number; sqlSolved: number; sqlTotal: number; fxSolved: number; fxTotal: number; jrSolved: number; jrTotal: number;
   chaptersMastered: number; chaptersTotal: number;
   bestRun: number; bestDays: number; currentDays: number;
   random: number; pdf: number; answers: number;
@@ -19,6 +19,7 @@ export function computeStats(d: Data, today = dayOf()): Stats {
   const chapters = allChapters().filter((c) => !c.soon && chapterExercises(c).length);
   const sql = exs.filter((e) => e.type === 'sql');
   const fx = exs.filter((e) => e.type === 'formule');
+  const jr = exs.filter((e) => e.type === 'ecriture');
   const ds = dayStreaks(Object.keys(d.days), today);
   return {
     lessonsDone: lessons.filter((l) => d.lessons[l.id]).length, lessonsTotal: lessons.length,
@@ -26,6 +27,7 @@ export function computeStats(d: Data, today = dayOf()): Stats {
     solved: exs.filter((e) => solved(d, e.id)).length, exTotal: exs.length,
     sqlSolved: sql.filter((e) => solved(d, e.id)).length, sqlTotal: sql.length,
     fxSolved: fx.filter((e) => solved(d, e.id)).length, fxTotal: fx.length,
+    jrSolved: jr.filter((e) => solved(d, e.id)).length, jrTotal: jr.length,
     chaptersMastered: chapters.filter((c) => chapterExercises(c).every((e) => solved(d, e.id))).length, chaptersTotal: chapters.length,
     bestRun: d.counters.bestRun, bestDays: ds.best, currentDays: ds.current,
     random: d.counters.random, pdf: d.counters.pdf,
@@ -64,6 +66,8 @@ export function buildDefs(d: Data): { defs: Def[]; stats: Stats } {
       title: (n, last) => (last ? 'Reine du SQL' : n === 1 ? 'Première requête juste' : `${n} requêtes justes`), desc: (n) => `Écris ${n} requête(s) SQL qui donnent le bon résultat.` },
     { key: 'fx', name: 'Formules de tableur', icon: '📊', color: '#1E7A3C', tiers: ladder(s.fxTotal, [1, 3, 5, 10, 20, 30, 50, 75]), value: s.fxSolved,
       title: (n, last) => (last ? 'Reine du tableur' : n === 1 ? 'Première formule juste' : `${n} formules justes`), desc: (n) => `Écris ${n} formule(s) de tableur qui donnent le bon résultat.` },
+    { key: 'jr', name: 'Écritures au journal', icon: '🧾', color: '#8A3FB5', tiers: ladder(s.jrTotal, [1, 3, 5, 10, 20, 30, 50, 75]), value: s.jrSolved,
+      title: (n, last) => (last ? 'Reine de la partie double' : n === 1 ? 'Première écriture juste' : `${n} écritures justes`), desc: (n) => `Passe ${n} écriture(s) au journal sans erreur.` },
     { key: 'run', name: 'Sans se tromper', icon: '🔥', color: '#E8692A', tiers: [3, 5, 10, 15, 25, 40], value: s.bestRun,
       title: (n) => `${n} bonnes réponses d’affilée`, desc: (n) => `Enchaîne ${n} bonnes réponses sans erreur.` },
     { key: 'days', name: 'Régularité', icon: '📅', color: '#C2255C', tiers: [2, 3, 5, 7, 14, 21, 30], value: s.bestDays,
@@ -79,7 +83,7 @@ export function buildDefs(d: Data): { defs: Def[]; stats: Stats } {
   for (const f of fams) f.tiers.forEach((n, i) => defs.push({
     id: `${f.key}:${n}`, family: f.key, famName: f.name, icon: f.icon, color: f.color, n, value: f.value,
     rank: rankOf(i, f.tiers.length), label: f.label ? f.label(n) : String(n),
-    title: f.title(n, i === f.tiers.length - 1 && f.tiers.length > 1 && ['lessons', 'solved', 'sql', 'fx', 'chapters'].includes(f.key)),
+    title: f.title(n, i === f.tiers.length - 1 && f.tiers.length > 1 && ['lessons', 'solved', 'sql', 'fx', 'jr', 'chapters'].includes(f.key)),
     desc: f.desc(n), met: f.value >= n
   }));
   return { defs, stats: s };

@@ -8,12 +8,13 @@ import { grade, preview, type RunError, type RunResult, type Table } from '../li
 import { useApp } from '../state/app';
 import { RefLink } from './common';
 import { FormuleChecks, FormuleInput } from './Formule';
+import { CalculInput, CalculSolution, ClasseInput, ClasseSolution, EcritureInput, Journal } from './Compta';
 import type { CellCheck } from '../lib/tableur';
 
 export interface Outcome { ok: boolean; firstTry: boolean }
 
 const LEVEL = ['', 'Découverte', 'Application', 'Type examen'];
-const KIND: Record<Ex['type'], string> = { qcm: 'QCM', order: 'Remets dans l’ordre', fill: 'Texte à trous', sql: 'Requête à écrire', open: 'Exercice corrigé', formule: 'Formule à écrire' };
+const KIND: Record<Ex['type'], string> = { qcm: 'QCM', order: 'Remets dans l’ordre', fill: 'Texte à trous', sql: 'Requête à écrire', open: 'Exercice corrigé', formule: 'Formule à écrire', ecriture: 'Écriture au journal', calcul: 'Calcul', classe: 'À classer' };
 
 /** One exercise: question, answer widget, check, correction with the link to the course. */
 export function Exercise({ ex, course, onNext, nextLabel = 'Continuer' }: { ex: Ex; course: string; onNext?: (o: Outcome) => void; nextLabel?: string }): ReactNode {
@@ -50,6 +51,9 @@ export function Exercise({ ex, course, onNext, nextLabel = 'Continuer' }: { ex: 
       {ex.type === 'fill' && <Fill ex={ex} locked={!!result} onCheck={submit} />}
       {ex.type === 'sql' && <Sql ex={ex} locked={!!result} onCheck={submit} />}
       {ex.type === 'formule' && <FormuleInput ex={ex} locked={!!result} onCheck={submit} onChecks={setChecks} />}
+      {ex.type === 'ecriture' && <EcritureInput ex={ex} locked={!!result} onCheck={submit} />}
+      {ex.type === 'calcul' && <CalculInput ex={ex} locked={!!result} onCheck={submit} />}
+      {ex.type === 'classe' && <ClasseInput ex={ex} locked={!!result} onCheck={submit} />}
       {ex.type === 'open' && !reveal && (
         <div className="ex-actions">
           <textarea className="code" rows={5} placeholder="Écris ta réponse ici (ou sur papier), puis compare avec le corrigé." spellCheck={false} autoCapitalize="off" />
@@ -75,6 +79,9 @@ export function Exercise({ ex, course, onNext, nextLabel = 'Continuer' }: { ex: 
           {(ex.type === 'sql' || ex.type === 'open' || ex.type === 'formule') && (<><h4>Corrigé</h4><pre className="sql"><code>{ex.type === 'formule' ? `${ex.cellule} ${ex.solution}` : ex.solution}</code></pre></>)}
           {ex.type === 'formule' && ex.recopie && <p className="hint">Formule à recopier sur {ex.recopie}.</p>}
           {ex.type === 'formule' && <FormuleChecks checks={checks} solution={ex.solution} origin={ex.cellule} />}
+          {ex.type === 'ecriture' && (<><h4>Corrigé</h4><Journal ex={ex} /></>)}
+          {ex.type === 'calcul' && (<><h4>Corrigé</h4><CalculSolution ex={ex} /></>)}
+          {ex.type === 'classe' && (<><h4>Corrigé</h4><ClasseSolution ex={ex} /></>)}
           {ex.type === 'order' && (<><h4>Bon ordre</h4><pre className="sql"><code>{ex.tokens.join(' ')}</code></pre></>)}
           {ex.type === 'fill' && (<><h4>Réponses</h4><p>{ex.answer.join(' · ')}</p></>)}
           {ex.type === 'qcm' && (<><h4>Bonne(s) réponse(s)</h4><ul>{(Array.isArray(ex.answer) ? ex.answer : [ex.answer]).map((i) => <li key={i}>{ex.choices[i]}</li>)}</ul></>)}

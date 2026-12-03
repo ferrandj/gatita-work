@@ -15,7 +15,10 @@ export function Settings(): ReactNode {
     fetch('./api/version').then((r) => r.json()).then((j) => setVersion(j.version), () => undefined);
   }, []);
   const errors = contentErrors();
-  const courses = getSubjects().flatMap((s) => s.courses.map((c) => ({ s, c })));
+  const courses = getSubjects().flatMap((s) => s.courses.flatMap((c) => [
+    { key: c.pdf, label: `${s.short} · Cours ${c.num}`, pdf: c.pdf },
+    ...(c.docs || []).map((d) => ({ key: d.pdf, label: `${s.short} · Cours ${c.num} · ${d.title}`, pdf: d.pdf }))
+  ]));
 
   const exportData = (): void => {
     const blob = new Blob([JSON.stringify({ data }, null, 2)], { type: 'application/json' });
@@ -43,9 +46,9 @@ export function Settings(): ReactNode {
         <h2>PDF des cours</h2>
         <p className="hint">Le PDF reste sur ton NAS (dossier <code>data/pdf/</code>), il n’est jamais publié.</p>
         <ul className="plain">
-          {courses.map(({ s, c }) => (
-            <li key={c.id}>
-              <b>{s.short} · Cours {c.num}</b> — {pdfs[c.pdf] ? `✅ présent (${(pdfs[c.pdf].size / 1048576).toFixed(1)} Mo)` : '❌ absent'}
+          {courses.map((c) => (
+            <li key={c.key}>
+              <b>{c.label}</b> — {pdfs[c.pdf] ? `✅ présent (${(pdfs[c.pdf].size / 1048576).toFixed(1)} Mo)` : '❌ absent'}
               <div><PdfUpload course={c.pdf} onDone={refresh} /></div>
             </li>
           ))}

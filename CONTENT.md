@@ -15,6 +15,7 @@ content/
     subject.md                     id, title, short, color, icon, order
     cours1/                        un cours
       course.md                    id, num, title, pdf  (pdf = nom du fichier data/pdf/<pdf>.pdf)
+                                   doc-ap: <pdf> | Livret d’applications   (facultatif : un autre PDF du cours)
       bases/ladore.sql             une base d’exemple pour les requêtes à taper
       feuilles/colonies.tab        une feuille de tableur pour les formules à taper
       ch4/                         un chapitre
@@ -47,6 +48,9 @@ ref: 79 | Chap. 4 · I. A. Le SELECT | L’instruction SELECT permet la projecti
 1. le **numéro de page** imprimé dans le livre (c’est aussi la page du PDF) ;
 2. le nom de la partie, affiché dans le lien 📖 ;
 3. (conseillé) quelques **mots recopiés exactement** de la page : le lecteur PDF les surligne.
+
+Pour viser un autre PDF du cours (déclaré par `doc-ap:` dans `course.md`), on préfixe la page par sa clé :
+`ref: ap:21 | Application 4 · 1. Notion de période | Quel est le principe comptable` (page 21 du fichier PDF du livret).
 
 ### Explication de cours
 
@@ -123,6 +127,70 @@ B4= ; C4=12
 ```
 
 La formule de l’élève et la solution sont calculées par le mini-tableur de l’appli (fonctions du cours en français, `;` entre les arguments, références relatives / absolues / mixtes, noms, autres onglets) dans chaque cellule de la recopie et dans chaque essai ; les **valeurs** doivent être les mêmes.
+
+### Écriture au journal (comptabilité, corrigée automatiquement)
+
+```
+::: ecriture compta-c1-ch6-x1
+ref: …
+niveau: 2
+== question
+Vente de marchandises 1 200 € payée en espèces.
+== solution
+# Vente, facture                 (« # » commence une écriture ; le texte est affiché dans le corrigé)
+411 | Clients | 1 200 |          (compte | libellé | débit | crédit)
+707 | Ventes de marchandises | | 1 200
+# Encaissement
+531/53 | Caisse | 1 200 |        (plusieurs numéros acceptés : le premier est affiché)
+411 | Clients | | 1 200
+== indice                        (facultatif)
+…
+== explication
+…
+:::
+```
+
+L’élève saisit ses écritures (compte, débit, crédit) ; elles sont comparées compte par compte et montant par montant
+(écritures dans n’importe quel ordre, zéros finaux ignorés : 512000 = 512). L’appli dit ce qui cloche (déséquilibre,
+compte en trop ou manquant, mauvais côté, montant, découpage en écritures).
+
+### Calcul
+
+```
+::: calcul compta-c1-ch4-x2
+ref: …
+== question
+…
+== reponses                      (une réponse par ligne : libellé = valeur ; €, K€ ou % à la fin ; « ±0,01 » = tolérance)
+Total de l’actif = 154 608 €
+Taux de marque = 33,33 % ±0,01
+== explication
+…
+:::
+```
+
+### Classement
+
+```
+::: classe compta-c1-ch4-x1
+ref: …
+== question
+Actif ou passif ?
+== categories
+Actif
+Passif
+== elements                      (élément = catégorie ; l’appli mélange les éléments)
+Capital = Passif
+Banque = Actif
+== explication
+…
+:::
+```
+
+### Liste des comptes (`plan-comptes.md`)
+
+Un fichier avec l’en-tête `type: comptes` (par ex. `content/compta/plan-comptes.md`), puis une ligne par compte :
+`101 | Capital`. L’appli affiche ainsi le nom du compte que l’élève tape.
 
 ### Remettre dans l’ordre
 

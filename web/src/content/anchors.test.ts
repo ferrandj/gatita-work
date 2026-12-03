@@ -1,11 +1,12 @@
 /**
  * Checks that every quoted anchor really is on the page it points to. Needs the course PDFs, which are never committed:
  *   GATITA_PDF_SI_C1=/chemin/cours1.pdf GATITA_PDF_SI_C2=/chemin/cours2.pdf npx vitest run src/content/anchors.test.ts --environment node
- * (GATITA_PDF alone is read as the PDF of si-c1.) Courses without a PDF given are skipped.
+ * (GATITA_PDF alone is read as the PDF of si-c1; another PDF of a course, e.g. "doc-ap: compta-c1-ap", is
+ * GATITA_PDF_COMPTA_C1_AP.) Courses without a PDF given are skipped.
  */
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
-import { allLessons, allExercises, locate } from './index';
+import { allLessons, allExercises, locate, pdfOf } from './index';
 import { loadRepoContent } from '../test/content';
 import { findAnchor } from '../lib/pdfmatch';
 import type { Ref } from './types';
@@ -17,8 +18,8 @@ const any = Object.keys(process.env).some((k) => k.startsWith('GATITA_PDF'));
 describe.skipIf(!any)('anchors in the course PDFs', () => {
   loadRepoContent();
   const refs: { id: string; pdf: string; ref: Ref }[] = [];
-  for (const l of allLessons()) l.steps.forEach((s, i) => { if (s.kind === 'learn') refs.push({ id: `${l.id}#${i}`, pdf: locate(l.id)!.course.pdf, ref: s.ref }); });
-  for (const e of allExercises()) refs.push({ id: e.id, pdf: locate(e.id)!.course.pdf, ref: e.ref });
+  for (const l of allLessons()) l.steps.forEach((s, i) => { if (s.kind === 'learn') refs.push({ id: `${l.id}#${i}`, pdf: pdfOf(locate(l.id)!.course.id, s.ref), ref: s.ref }); });
+  for (const e of allExercises()) refs.push({ id: e.id, pdf: pdfOf(locate(e.id)!.course.id, e.ref), ref: e.ref });
 
   it('finds every anchor on its page', async () => {
     const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');

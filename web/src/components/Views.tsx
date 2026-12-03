@@ -170,7 +170,7 @@ export function ChapterView({ id, tab }: { id: string; tab: 'lessons' | 'exercis
                 <li key={e.id}><a href={href.exercise(e.id)}>
                   <span className={'dot ' + (a ? (a.ok ? 'ok' : 'ko') : '')} aria-label={a ? (a.ok ? 'réussi' : 'raté') : 'pas fait'} />
                   <span className="exlist-q">{plain(e.q)}</span>
-                  <span className="tag">{e.type === 'sql' ? 'SQL' : e.type === 'formule' ? 'Formule' : e.type === 'qcm' ? 'QCM' : e.type === 'order' ? 'Ordre' : e.type === 'fill' ? 'Trous' : 'Corrigé'}</span>
+                  <span className="tag">{e.type === 'sql' ? 'SQL' : e.type === 'formule' ? 'Formule' : e.type === 'qcm' ? 'QCM' : e.type === 'order' ? 'Ordre' : e.type === 'fill' ? 'Trous' : e.type === 'ecriture' ? 'Journal' : e.type === 'calcul' ? 'Calcul' : e.type === 'classe' ? 'Classement' : 'Corrigé'}</span>
                 </a></li>
               );
             })}

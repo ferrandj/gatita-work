@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useRoute, href, type Route } from './lib/route';
-import { findChapter, findCourse, locate } from './content';
+import { findChapter, findCourse, findPdf, locate } from './content';
 import { useApp } from './state/app';
 import { ChapterView, CourseView, Home, LessonView, NotFound, RandomSession, SingleExercise, SubjectView } from './components/Views';
 import { PdfViewer } from './components/PdfViewer';
@@ -68,6 +68,6 @@ function parentOf(r: Route): { to: string; label: string } | null {
       const c = findCourse(r.scope); if (c) return { to: href.course(c.course.id), label: `Cours ${c.course.num}` };
       return { to: href.home(), label: 'Accueil' };
     }
-    case 'pdf': { const f = findCourse(r.course); return f ? { to: href.course(f.course.id), label: `Cours ${f.course.num}` } : { to: href.home(), label: 'Accueil' }; }
+    case 'pdf': { const f = findPdf(r.course); return f ? { to: href.course(f.course.id), label: `Cours ${f.course.num}` } : { to: href.home(), label: 'Accueil' }; }
   }
 }

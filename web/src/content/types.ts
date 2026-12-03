@@ -10,6 +10,8 @@ export interface Ref {
   section: string;
   /** A few words exactly as written on that page: the viewer highlights the line(s) containing them. */
   anchor?: string;
+  /** Another PDF of the course (key of `docs` in course.md, e.g. "ap" for a booklet of applications). */
+  doc?: string;
 }
 
 /** Name of a sample database (file content/<matière>/<cours>/bases/<id>.sql). */
@@ -65,7 +67,22 @@ export interface FormuleEx extends ExBase {
   hint?: string;
 }
 
-export type Exercise = QcmEx | OrderEx | FillEx | SqlEx | OpenEx | FormuleEx;
+/** One line of a journal entry of the solution: accepted account numbers (first = shown), label, debit or credit. */
+export interface EntryLine { comptes: string[]; libelle: string; debit: number; credit: number }
+
+/**
+ * Journal entries to write ("écritures au journal"): one or several articles; each one is compared with the solution
+ * account by account (articles in any order, final zeros of account numbers ignored: 512000 = 512).
+ */
+export interface EcritureEx extends ExBase { type: 'ecriture'; articles: { label: string; lines: EntryLine[] }[]; hint?: string }
+
+/** Amounts to compute: each field "label = value" is typed and compared (French number format accepted). */
+export interface CalculEx extends ExBase { type: 'calcul'; fields: { label: string; value: number; unit: string; tol: number }[]; hint?: string }
+
+/** Classify items into categories (actif / passif / charge / produit, emploi / ressource…). */
+export interface ClasseEx extends ExBase { type: 'classe'; categories: string[]; items: { label: string; cat: number }[] }
+
+export type Exercise = QcmEx | OrderEx | FillEx | SqlEx | OpenEx | FormuleEx | EcritureEx | CalculEx | ClasseEx;
 
 export type Step = { kind: 'learn'; title: string; body: string; ref: Ref } | { kind: 'ex'; ex: Exercise };
 
@@ -84,7 +101,10 @@ export interface Chapter {
   soon?: boolean;
 }
 
-export interface Course { id: string; num: number; title: string; pdf: string; chapters: Chapter[] }
+/** Other PDFs of a course (booklet of applications…): `ref: ap:21 | …` points to page 21 of the PDF of key "ap". */
+export interface CourseDoc { key: string; pdf: string; title: string }
+
+export interface Course { id: string; num: number; title: string; pdf: string; docs?: CourseDoc[]; chapters: Chapter[] }
 
 export interface Subject { id: string; title: string; short: string; color: string; icon: string; courses: Course[] }
 

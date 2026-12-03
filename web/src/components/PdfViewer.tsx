@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
-import { findCourse } from '../content';
+import { findPdf } from '../content';
 import { findAnchor } from '../lib/pdfmatch';
 import { goBack, href, replace } from '../lib/route';
 import { CLIENT_HEADER } from '../lib/sync';
@@ -46,7 +46,7 @@ interface Box { left: number; top: number; width: number; height: number }
  * Without it: the #/pdf/… screen itself (direct link); then turning pages does not pile up in the history.
  */
 export function PdfViewer({ course, page: startPage, q: startQ, onClose }: { course: string; page: number; q: string; onClose?: () => void }): ReactNode {
-  const c = findCourse(course);
+  const c = findPdf(course);
   const [page, setPage] = useState(startPage);
   const [q, setQ] = useState(startQ);
   useEffect(() => { setPage(startPage); setQ(startQ); }, [startPage, startQ]);
@@ -119,12 +119,12 @@ export function PdfViewer({ course, page: startPage, q: startQ, onClose }: { cou
     window.scrollTo(0, 0);
     wrap.current?.closest('.pdf-overlay')?.scrollTo(0, 0);
   };
-  const close = (): void => (onClose ? onClose() : goBack(href.course(course)));
+  const close = (): void => (onClose ? onClose() : goBack(href.course(c?.course.id || course)));
   return (
     <div className="pdf">
       <div className="pdf-bar">
         <button type="button" className="btn" onClick={close}>{onClose ? '✕ Fermer' : '← Retour'}</button>
-        <b className="pdf-title">{c ? `Cours ${c.course.num} — ${c.course.title}` : course}</b>
+        <b className="pdf-title">{c ? c.title : course}</b>
         <div className="pdf-nav">
           <button type="button" className="btn ghost" disabled={page <= 1} onClick={() => to(page - 1)} aria-label="Page précédente">‹</button>
           <form onSubmit={(e) => { e.preventDefault(); to(Number(goto) || 1); }}>

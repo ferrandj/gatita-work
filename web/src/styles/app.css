@@ -265,3 +265,48 @@ textarea.code:focus{border-color:var(--accent);outline:none}
 .sheet-tabs{margin-top:8px}
 .tbl tr.ko td{background:var(--ko-bg)}
 .tbl tr.ok td{background:var(--ok-bg)}
+
+/* Comptabilité : journal, calculs, classements */
+.journal{display:flex;flex-direction:column;gap:10px}
+.jr-art{border:2px solid var(--line);border-radius:14px;padding:8px 10px 10px;margin:0;background:var(--surface);min-width:0}
+.jr-art legend{font-weight:700;font-family:var(--font-display);padding:0 6px}
+.jr-art.right{border-color:var(--ok);background:var(--ok-bg)}
+.jr-art.wrong{border-color:var(--ko)}
+.jr-head,.jr-line{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) 30px;gap:6px;align-items:start}
+.jr-head{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:0 2px 2px}
+.jr-line{padding:3px 0}
+.jr-line input{width:100%;min-width:0;border:2px solid var(--line);border-radius:9px;padding:7px 8px;background:var(--surface);font-size:1rem;color:var(--fg)}
+.jr-line input:focus{border-color:var(--accent);outline:none}
+.jr-line input.num,.calc input.num{text-align:right;font-variant-numeric:tabular-nums}
+.jr-line.cr .jr-acc input{margin-left:12px;width:calc(100% - 12px)}
+.jr-acc{display:flex;flex-direction:column;min-width:0}
+.jr-name{color:var(--muted);font-size:.74rem;line-height:1.2;padding:2px 2px 0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.jr-line.cr .jr-name{padding-left:14px}
+.icon{border:0;background:none;color:var(--muted);font-size:1rem;padding:8px 4px;cursor:pointer}
+.jr-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:4px}
+.jr-tot{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.jr-tot.ok{color:var(--ok)}
+.jr-tot.ko{color:var(--ko);font-weight:700}
+.btn.small{padding:5px 10px;font-size:.85rem}
+.journal-sol td.num,.journal-sol th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.journal-sol tr.cr td:nth-child(2){padding-left:28px}
+.journal-sol tr.jr-label td{background:var(--surface2);font-weight:700;font-size:.85rem}
+.calc{display:flex;flex-direction:column;gap:8px}
+.calc-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;background:var(--surface2);border:2px solid transparent;border-radius:12px;padding:8px 10px}
+.calc-f.right{border-color:var(--ok);background:var(--ok-bg)}
+.calc-f.wrong{border-color:var(--ko);background:var(--ko-bg)}
+.calc-in{display:flex;align-items:center;gap:6px}
+.calc-in input{width:9.5rem;max-width:50vw;border:2px solid var(--line);border-radius:9px;padding:7px 8px;background:var(--surface);font-size:1rem;color:var(--fg)}
+.calc-in input:focus{border-color:var(--accent);outline:none}
+.calc-in i{font-style:normal;color:var(--muted)}
+.classe{display:flex;flex-direction:column;gap:8px}
+.cl-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;border:2px solid var(--line);border-radius:12px;padding:6px 8px 6px 12px;background:var(--surface)}
+.cl-item.right{border-color:var(--ok);background:var(--ok-bg)}
+.cl-item.wrong{border-color:var(--ko);background:var(--ko-bg)}
+.cl-label{font-weight:600}
+.cl-cats{align-self:auto}
+.cl-cats button{padding:6px 10px;font-size:.88rem;color:var(--fg)}
+.cl-cats button.expected{outline:2px dashed var(--ok);outline-offset:-3px}
+.journal-sol table{width:100%;font-size:.85rem}
+.journal-sol th,.journal-sol td{padding:5px 6px}
+.journal-sol tr.cr td:nth-child(2){padding-left:16px}

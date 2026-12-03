@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { allExercises, allLessons, getSubjects } from './index';
 import { loadRepoContent } from '../test/content';
 import { grade, openDb, runScript } from '../lib/sqlrun';
-import type { FormuleEx, SqlEx } from './types';
+import type { CalculEx, EcritureEx, FormuleEx, SqlEx } from './types';
+import { fmtAmount, gradeEntries, gradeField, parseAccounts } from '../lib/compta';
+import { getAccounts } from './index';
 import { getSheet } from './index';
 import { gradeFormula, isErr, targetsOf } from '../lib/tableur';
 
@@ -70,5 +72,32 @@ describe('course content', () => {
   it('lists the SQL chapter with lessons', () => {
     const c1 = getSubjects()[0].courses[0];
     expect(c1.chapters.find((c) => c.num === 4)?.lessons.length).toBeGreaterThan(10);
+  });
+
+  const jr = exs.filter((e): e is EcritureEx => e.type === 'ecriture');
+  it.each(jr.map((e) => [e.id, e] as const))('journal entry %s grades its own solution right, and a wrong one wrong', (_id, e) => {
+    const mine = e.articles.map((a) => a.lines.map((l) => ({ compte: l.comptes[0], debit: l.debit ? fmtAmount(l.debit) : '', credit: l.credit ? fmtAmount(l.credit) : '' })));
+    expect(gradeEntries(e.articles, mine).ok).toBe(true);
+    // the alternative account numbers are accepted too
+    const alt = e.articles.map((a) => a.lines.map((l) => ({ compte: l.comptes[l.comptes.length - 1], debit: l.debit ? String(l.debit) : '', credit: l.credit ? String(l.credit) : '' })));
+    expect(gradeEntries(e.articles, alt).ok).toBe(true);
+    // debit and credit swapped: wrong
+    const swapped = e.articles.map((a) => a.lines.map((l) => ({ compte: l.comptes[0], debit: l.credit ? String(l.credit) : '', credit: l.debit ? String(l.debit) : '' })));
+    expect(gradeEntries(e.articles, swapped).ok).toBe(false);
+    // every account of the solution has a name in the list of accounts
+    for (const a of e.articles) for (const l of a.lines) expect(getAccounts()[l.comptes[0]] || l.libelle, `${e.id} ${l.comptes[0]}`).toBeTruthy();
+  });
+
+  const calc = exs.filter((e): e is CalculEx => e.type === 'calcul');
+  it.each(calc.map((e) => [e.id, e] as const))('amounts of %s are accepted when typed the French way', (_id, e) => {
+    for (const f of e.fields) {
+      expect(gradeField(f, fmtAmount(f.value) + (f.unit ? ' ' + f.unit : '')), `${e.id} ${f.label}`).toBe(true);
+      expect(gradeField(f, String(f.value + 1)), `${e.id} ${f.label}`).toBe(false);
+    }
+  });
+
+  it('knows the accounts used by the accounting course', () => {
+    expect(Object.keys(getAccounts()).length).toBeGreaterThan(200);
+    expect(parseAccounts('101 | Capital')['101']).toBe('Capital');
   });
 });

@@ -1,4 +1,4 @@
-import type { Chapter, Course, Exercise, Lesson, SampleDb, Subject } from './types';
+import type { Chapter, Course, Exercise, Lesson, Ref, SampleDb, Subject } from './types';
 import { parseContent, type Content, type Files, type ParseError } from '../lib/contentfmt';
 import type { SheetFile } from '../lib/tableur';
 
@@ -10,6 +10,7 @@ import type { SheetFile } from '../lib/tableur';
 let subjects: Subject[] = [];
 let dbs: Record<string, SampleDb> = {};
 let sheets: Record<string, SheetFile> = {};
+let accounts: Record<string, string> = {};
 let errors: ParseError[] = [];
 const where = new Map<string, Located>();
 const exById = new Map<string, Exercise>();
@@ -24,7 +25,7 @@ export const subjectExercises = (s: Subject): Exercise[] => s.courses.flatMap(co
 
 /** Installs parsed content. */
 export function setContent(c: Content): void {
-  subjects = c.subjects; dbs = c.dbs; sheets = c.sheets; errors = c.errors;
+  subjects = c.subjects; dbs = c.dbs; sheets = c.sheets; accounts = c.accounts || {}; errors = c.errors;
   where.clear(); exById.clear(); lessonById.clear();
   for (const subject of subjects) for (const course of subject.courses) for (const chapter of course.chapters) {
     for (const l of chapter.lessons) { lessonById.set(l.id, l); where.set(l.id, { subject, course, chapter }); }
@@ -43,6 +44,8 @@ export const getSubjects = (): Subject[] => subjects;
 export const getDb = (id: string): SampleDb | undefined => dbs[id];
 export const getSheet = (id: string): SheetFile | undefined => sheets[id];
 export const contentErrors = (): ParseError[] => errors;
+/** The list of accounts (plan-comptes.md files): number → name. */
+export const getAccounts = (): Record<string, string> => accounts;
 export const allExercises = (): Exercise[] => subjects.flatMap(subjectExercises);
 export const allLessons = (): Lesson[] => subjects.flatMap((s) => s.courses.flatMap((c) => c.chapters.flatMap((ch) => ch.lessons)));
 export const allChapters = (): Chapter[] => subjects.flatMap((s) => s.courses.flatMap((c) => c.chapters));
@@ -63,6 +66,24 @@ export const findChapter = (id: string): Located | undefined => {
   }
   return undefined;
 };
+
+/** The PDF a reference points to: the course PDF, or another PDF of the course ("ap:21" → its booklet). */
+export function pdfOf(courseId: string, r?: Pick<Ref, 'doc'>): string {
+  const c = findCourse(courseId)?.course;
+  if (!c) return courseId;
+  if (r?.doc) return c.docs?.find((d) => d.key === r.doc)?.pdf || c.pdf;
+  return c.pdf;
+}
+
+/** Which course a PDF belongs to, and its title (for the viewer and the settings). */
+export function findPdf(pdf: string): { subject: Subject; course: Course; title: string; main: boolean } | undefined {
+  for (const subject of subjects) for (const course of subject.courses) {
+    if (course.pdf === pdf) return { subject, course, title: `Cours ${course.num} — ${course.title}`, main: true };
+    const d = course.docs?.find((x) => x.pdf === pdf);
+    if (d) return { subject, course, title: `${d.title} (cours ${course.num})`, main: false };
+  }
+  return undefined;
+}
 
 const CACHE = 'gatita.content';
 
