@@ -342,3 +342,29 @@ Format : « numéro | intitulé ». Sert à afficher le nom du compte tapé dans
 6411 | Salaires, appointements
 6451 | Cotisations à l’Urssaf
 7135 | Variation des stocks des produits
+2186 | Emballages récupérables identifiables
+4096 | Fournisseurs – Créances pour emballages et matériel à rendre
+4196 | Clients – Dettes sur emballages et matériels consignés
+4421 | Prélèvements à la source (impôt sur le revenu)
+4452 | TVA due intracommunautaire
+4455 | Taxes sur le chiffre d’affaires à décaisser
+44551 | TVA à décaisser
+4456 | Taxes sur le chiffre d’affaires déductibles
+44562 | TVA sur immobilisations
+44566 | TVA sur autres biens et services
+445662 | TVA sur autres biens et services intracommunautaire
+44567 | Crédit de TVA à reporter
+44586 | TVA déductible à régulariser (taxes sur le chiffre d’affaires sur factures non parvenues / sur encaissements)
+4457 | Taxes sur le chiffre d’affaires collectées par l’entreprise
+44571 | TVA collectée
+44587 | TVA collectée à régulariser (taxes sur le chiffre d’affaires sur factures à établir / sur encaissements)
+6026 | Emballages
+6087 | Frais accessoires d’achats de marchandises
+6091 | Rabais, remises et ristournes obtenus sur achats de matières premières
+6136 | Malis sur emballages
+7083 | Locations diverses
+7085 | Ports et frais accessoires facturés
+7086 | Bonis sur reprises d’emballages consignés
+7088 | Autres produits d’activités annexes (cessions d’approvisionnements…)
+7091 | Rabais, remises et ristournes accordés sur ventes de produits finis
+7097 | Rabais, remises et ristournes accordés sur ventes de marchandises

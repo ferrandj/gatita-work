@@ -18,7 +18,7 @@ export function Settings(): ReactNode {
   const courses = getSubjects().flatMap((s) => s.courses.flatMap((c) => [
     { key: c.pdf, label: `${s.short} · Cours ${c.num}`, pdf: c.pdf },
     ...(c.docs || []).map((d) => ({ key: d.pdf, label: `${s.short} · Cours ${c.num} · ${d.title}`, pdf: d.pdf }))
-  ]));
+  ])).filter((x, i, all) => all.findIndex((y) => y.key === x.key) === i);
 
   const exportData = (): void => {
     const blob = new Blob([JSON.stringify({ data }, null, 2)], { type: 'application/json' });

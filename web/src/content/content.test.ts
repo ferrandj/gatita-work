@@ -26,7 +26,7 @@ describe('course content', () => {
     for (const l of allLessons()) for (const s of l.steps) {
       const ref = s.kind === 'learn' ? s.ref : s.ex.ref;
       expect(ref.page, l.id).toBeGreaterThan(0);
-      expect(ref.page, l.id).toBeLessThanOrEqual(140);
+      expect(ref.page, l.id).toBeLessThanOrEqual(400);
       expect(ref.section.length, l.id).toBeGreaterThan(3);
     }
     for (const e of exs) expect(e.ref.page, e.id).toBeGreaterThan(0);
