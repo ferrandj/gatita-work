@@ -374,3 +374,8 @@ Format : « numéro | intitulé ». Sert à afficher le nom du compte tapé dans
 6335 | Versements libératoires ouvrant droit à l’exonération de la taxe d’apprentissage
 6581 | Pénalités sur marchés et dédits payés sur achats et ventes
 7581 | Dédits et pénalités perçus sur achats et ventes
+2154 | Matériel industriel
+21541 | Matériel industriel (composant principal)
+21542 | Matériel industriel (composant ou révision programmée)
+4458 | Taxes sur le chiffre d’affaires à régulariser ou en attente
+7626 | Revenus des prêts
