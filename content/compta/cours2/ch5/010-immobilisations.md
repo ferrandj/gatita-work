@@ -160,6 +160,7 @@ Le patrimoine s’enrichit : produit exceptionnel (p. 105).
 
 ::: cours Produire une immobilisation pour soi-même
 ref: 106 | Chap. 5 · Section 1. III. D. Produites par l’entreprise pour elle-même | contrebalancer les charges
+voir: devoir:3 | Devoir 2 · Dossier 3, question 3 (non corrigé ici) | Comptabilisez les opérations d’activation
 Quand le personnel construit un bâtiment ou développe un logiciel pour l’entreprise, les charges (salaires, matières…)
 ont déjà été enregistrées. À la fin, on inscrit l’immobilisation à son **coût de production** et on crédite un
 **produit** : **722** production immobilisée (corporelle) ou **721** (incorporelle). Effet sur le résultat : **nul**.

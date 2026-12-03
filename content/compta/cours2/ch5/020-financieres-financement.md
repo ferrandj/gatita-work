@@ -55,6 +55,7 @@ Le capital diminue la créance (274) ; les intérêts sont un produit financier 
 
 ::: cours Rembourser un emprunt : trois façons
 ref: 114 | Chap. 5 · Section 3. II. Le financement par emprunts à long terme | remboursement in fine
+voir: devoir:3 | Devoir 2 · Dossier 3, questions 4 et 5 (non corrigé ici) | Calculez le montant de la mensualité
 Exemple : 10 000 € à 7 % sur 4 ans.
 
 | Mode | Amortissement (capital remboursé) | Intérêts | Annuité |
@@ -113,6 +114,7 @@ Seuls les intérêts sont une charge ; le reste diminue la dette (p. 118).
 
 ::: cours Subventions d’investissement et crédit-bail
 ref: 118 | Chap. 5 · Section 3. III. Le financement par subventions d’investissement | Subventions d’investisse
+voir: devoir:2 | Devoir 2 · Dossier 1, opération 1.12 (non corrigé ici) | subvention d’un montant de 40 000
 **Subvention d’investissement** : aide non remboursable pour acquérir ou créer une immobilisation → **131** (capitaux
 propres), en contrepartie de **441** à la notification, puis 512 / 441 à l’encaissement. Elle sera ensuite transférée
 peu à peu au résultat (vu plus tard).

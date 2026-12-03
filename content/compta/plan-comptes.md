@@ -386,3 +386,4 @@ Format : « numéro | intitulé ». Sert à afficher le nom du compte tapé dans
 5115 | Cartes bancaires à encaisser
 5122 | Banques – Cartes de crédit en attente de débit
 6225 | Rémunérations d’affacturage
+6419 | Avantages en nature (sens contraire)

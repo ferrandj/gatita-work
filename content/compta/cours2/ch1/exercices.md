@@ -394,3 +394,39 @@ niveau: 2
 == explication
 5 × 30 × 0,90 = 135 HT (la remise d’origine s’applique aussi au retour) ; TVA 27 ; TTC 162.
 :::
+
+::: calcul compta-c2-ch1-x25
+ref: ap:53 | Application 9 · Exercice 5, déclaration de TVA (ELAM) | Déclaration de TVA, cas simple
+niveau: 2
+== question
+**Application 9, exercice 5 — ELAM.** TVA collectée : février 8 000, mars 9 000, avril 8 500. TVA déductible sur
+immobilisations : 2 000, 0, 5 000. Sur achats de biens : 3 000, 4 500, 4 000. Sur services réglés : 500, 600, 500. Crédit
+de TVA au début de février : 100. Calcule pour chaque mois (négatif = crédit de TVA à reporter) :
+== reponses
+Février : TVA à décaisser = 2 400 €
+Mars : TVA à décaisser = 3 900 €
+Avril : TVA à décaisser (ou crédit) = -1 000 €
+== explication
+Février : 8 000 − 2 000 − 3 000 − 500 − 100 = 2 400. Mars : 9 000 − 0 − 4 500 − 600 = 3 900 (pas de crédit antérieur).
+Avril : 8 500 − 5 000 − 4 000 − 500 = −1 000 → **crédit de TVA** de 1 000 € à reporter sur mai (débit 44567) (cours,
+p. 11-12 et 20). Seule la TVA sur les **services réglés** est déductible (TVA sur les encaissements).
+:::
+
+::: ecriture compta-c2-ch1-x26
+ref: ap:48 | Application 8 · Titre 1, exercice 2 (CÉLESTE) | 09 juillet : Retour de 30 emballages
+niveau: 3
+== question
+**Application 8, exercice 2 — chez CÉLESTE (le vendeur).** Le client BERTHELIER avait reçu 100 emballages consignés à
+100 € l’unité. Le 09/07, il en rend 30, dont 8 en mauvais état repris à 50 € seulement (TVA 20 % sur l’abattement).
+Enregistre ce retour chez CÉLESTE.
+== solution
+# 09/07 · Retour de 30 emballages, avoir
+4196 | Clients – Dettes sur emballages consignés | 3 000 |
+7086/708 | Bonis sur reprises d’emballages consignés | | 400
+44571/4457 | TVA collectée | | 80
+411 | Clients | | 2 520
+== explication
+Consigne des 30 emballages : 3 000 (la dette conditionnelle disparaît). Abattement 8 × 50 = 400 HT (boni + TVA 80). Le
+client est crédité de 3 000 − 480 = 2 520 (cours, p. 52). Hypothèse : « 100 emballages au prix de 100 euros » est lu
+comme 100 € l’unité.
+:::

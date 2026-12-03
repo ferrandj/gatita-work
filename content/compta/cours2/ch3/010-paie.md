@@ -90,6 +90,7 @@ De 35 à 43 h : 8 h × 15 × 1,25 = 150 ; au-delà : 3 h × 15 × 1,50 = 67,50 ;
 
 ::: cours Enregistrer la paie
 ref: 80 | Chap. 3 · Section 3. II. B. Enregistrement des montants dus | des salaires bruts : à enregistrer au débit du compte 641
+voir: devoir:4 | Devoir 2 · Dossier 4, salaires (non corrigé ici) | Calculez la charge salariale de l’entreprise
 1. **Acompte** versé en cours de mois : débit **425** Personnel – avances et acomptes / crédit 512.
 2. **Salaires bruts** : débit **641** / crédit **421** Personnel – rémunérations dues.
 3. **Retenues** : débit 421 / crédit **425** (acomptes), **427** (oppositions), **431** Sécurité sociale, **437**
