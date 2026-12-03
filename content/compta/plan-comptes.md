@@ -379,3 +379,10 @@ Format : « numéro | intitulé ». Sert à afficher le nom du compte tapé dans
 21542 | Matériel industriel (composant ou révision programmée)
 4458 | Taxes sur le chiffre d’affaires à régulariser ou en attente
 7626 | Revenus des prêts
+402 | Fournisseurs – En-cours cartes de crédit
+5112 | Chèques à encaisser
+5113 | Effets à l’encaissement
+5114 | Effets à l’escompte
+5115 | Cartes bancaires à encaisser
+5122 | Banques – Cartes de crédit en attente de débit
+6225 | Rémunérations d’affacturage
