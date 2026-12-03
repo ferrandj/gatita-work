@@ -10,9 +10,11 @@ une petite musique.
 - Contenu actuel : *Système d’information de gestion*, **cours 1** (les données, SQL pour débutant : 36 leçons, 447 exercices
   dont 219 requêtes SQL) et **cours 2** (le tableur : 24 leçons, 213 exercices dont 123 formules calculées par un mini-tableur
   intégré, qui vérifie aussi la recopie et les $) ; *Comptabilité*, **cours 1** (la modélisation comptable : 22 leçons,
-  383 exercices dont 99 écritures au journal corrigées automatiquement, avec le devoir 1 et son corrigé) et **cours 2**
+  383 exercices dont 99 écritures au journal corrigées automatiquement, avec le devoir 1 et son corrigé), **cours 2**
   (les opérations courantes : TVA, achats et ventes, paie, investissements, trésorerie, devises : 15 leçons,
-  182 exercices dont 116 écritures), avec les exercices des livrets d’applications et des séries d’entraînement.
+  182 exercices dont 116 écritures) et **cours 3** (les opérations d’inventaire : stocks, amortissements, dépréciations,
+  provisions, régularisations, devises, cessions : 11 leçons, 182 exercices dont 91 écritures), avec les exercices des
+  livrets d’applications et des séries d’entraînement.
 - Outre le PDF du cours, chaque cours peut avoir ses autres PDF (livret d’applications, devoir, corrigé) : les liens 📒
   y mènent directement, et on les envoie dans *Réglages → PDF des cours*.
 - Installable sur Android comme une application (PWA), fonctionne hors ligne, progression enregistrée sur le NAS.
