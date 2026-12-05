@@ -7,18 +7,20 @@ import { play } from '../lib/sound';
 
 export function Settings(): ReactNode {
   const { data, update } = useApp();
-  const [pdfs, setPdfs] = useState<Record<string, { size: number }>>({});
+  const [pdfs, setPdfs] = useState<Record<string, { size: number }> | null>(null);
   const [version, setVersion] = useState('');
-  const refresh = (): void => { fetch('./api/courses').then((r) => r.json()).then((j) => setPdfs(j.pdf || {}), () => undefined); };
+  const refresh = (): void => { fetch('./api/courses').then((r) => r.json()).then((j) => setPdfs(j.pdf || {}), () => setPdfs({})); };
   useEffect(() => {
     refresh();
     fetch('./api/version').then((r) => r.json()).then((j) => setVersion(j.version), () => undefined);
   }, []);
   const errors = contentErrors();
   const courses = getSubjects().flatMap((s) => s.courses.flatMap((c) => [
-    { key: c.pdf, label: `${s.short} · Cours ${c.num}`, pdf: c.pdf },
-    ...(c.docs || []).map((d) => ({ key: d.pdf, label: `${s.short} · Cours ${c.num} · ${d.title}`, pdf: d.pdf }))
+    { key: c.pdf, subject: s.short, label: `${s.short} · Cours ${c.num}`, short: `Cours ${c.num}`, pdf: c.pdf },
+    ...(c.docs || []).map((d) => ({ key: d.pdf, subject: s.short, label: `${s.short} · Cours ${c.num} · ${d.title}`, short: d.title, pdf: d.pdf }))
   ])).filter((x, i, all) => all.findIndex((y) => y.key === x.key) === i);
+  const missing = pdfs ? courses.filter((c) => !pdfs[c.pdf]) : [];
+  const missingBySubject = missing.reduce<Record<string, string[]>>((acc, c) => { (acc[c.subject] ||= []).push(c.short); return acc; }, {});
 
   const exportData = (): void => {
     const blob = new Blob([JSON.stringify({ data }, null, 2)], { type: 'application/json' });
@@ -44,11 +46,18 @@ export function Settings(): ReactNode {
 
       <section className="panel">
         <h2>PDF des cours</h2>
-        <p className="hint">Le PDF reste sur ton NAS (dossier <code>data/pdf/</code>), il n’est jamais publié.</p>
+        <p className="hint">Le PDF reste sur ton NAS (dossier <code>data/pdf/</code>), il n’est jamais publié. Chaque cours a
+          quatre PDF : le cours, le livret d’applications, le devoir et son corrigé.</p>
+        {pdfs && (missing.length ? (
+          <div className="missing">
+            <p className="err">📭 Il manque {missing.length} PDF sur {courses.length} :</p>
+            <ul>{Object.entries(missingBySubject).map(([sub, l]) => <li key={sub}><b>{sub}</b> : {l.join(', ')}</li>)}</ul>
+          </div>
+        ) : <p>✅ Tous les PDF sont là ({courses.length}).</p>)}
         <ul className="plain">
           {courses.map((c) => (
             <li key={c.key}>
-              <b>{c.label}</b> — {pdfs[c.pdf] ? `✅ présent (${(pdfs[c.pdf].size / 1048576).toFixed(1)} Mo)` : '❌ absent'}
+              <b>{c.label}</b> — {!pdfs ? '…' : pdfs[c.pdf] ? `✅ présent (${(pdfs[c.pdf].size / 1048576).toFixed(1)} Mo)` : '❌ absent'}
               <div><PdfUpload course={c.pdf} onDone={refresh} /></div>
             </li>
           ))}

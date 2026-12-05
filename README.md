@@ -18,9 +18,11 @@ une petite musique (médailles générales, par type d’exercice, et pour chaqu
   la résolution des litiges, la preuve : 20 leçons, 156 exercices, avec les cas du livret d’applications, les exercices
   autocorrigés et le devoir 1 et son corrigé) et **cours 2** (les personnes et leur capacité, les biens, la propriété et
   ses démembrements, la propriété intellectuelle : 16 leçons, 129 exercices, avec les cas des séances 6 à 11 du livret
-  et les exercices autocorrigés).
+  et les exercices autocorrigés) et **cours 3** (le droit des contrats : formation, exécution, sanctions, contrats de
+  fourniture et de consommation : 21 leçons, 157 exercices, avec les séances 12 à 17 du livret et les exercices
+  autocorrigés).
 - Outre le PDF du cours, chaque cours peut avoir ses autres PDF (livret d’applications, devoir, corrigé) : les liens 📒
-  y mènent directement, et on les envoie dans *Réglages → PDF des cours*.
+  y mènent directement, et on les envoie dans *Réglages → PDF des cours*, qui dit aussi lesquels manquent.
 - Installable sur Android comme une application (PWA), fonctionne hors ligne, progression enregistrée sur le NAS.
 
 Serveur en **Rust** (axum, aucune base externe), interface React, requêtes SQL exécutées dans le navigateur (SQLite
