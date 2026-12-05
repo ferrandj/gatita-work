@@ -16,7 +16,9 @@ une petite musique (médailles générales, par type d’exercice, et pour chaqu
   provisions, régularisations, devises, cessions : 11 leçons, 182 exercices dont 91 écritures), avec les exercices des
   livrets d’applications et des séries d’entraînement ; *Fondamentaux du droit*, **cours 1** (le droit et ses sources,
   la résolution des litiges, la preuve : 20 leçons, 156 exercices, avec les cas du livret d’applications, les exercices
-  autocorrigés et le devoir 1 et son corrigé).
+  autocorrigés et le devoir 1 et son corrigé) et **cours 2** (les personnes et leur capacité, les biens, la propriété et
+  ses démembrements, la propriété intellectuelle : 16 leçons, 129 exercices, avec les cas des séances 6 à 11 du livret
+  et les exercices autocorrigés).
 - Outre le PDF du cours, chaque cours peut avoir ses autres PDF (livret d’applications, devoir, corrigé) : les liens 📒
   y mènent directement, et on les envoie dans *Réglages → PDF des cours*.
 - Installable sur Android comme une application (PWA), fonctionne hors ligne, progression enregistrée sur le NAS.
