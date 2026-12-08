@@ -20,7 +20,10 @@ une petite musique (médailles générales, par type d’exercice, et pour chaqu
   ses démembrements, la propriété intellectuelle : 16 leçons, 129 exercices, avec les cas des séances 6 à 11 du livret
   et les exercices autocorrigés) et **cours 3** (le droit des contrats : formation, exécution, sanctions, contrats de
   fourniture et de consommation : 21 leçons, 157 exercices, avec les séances 12 à 17 du livret et les exercices
-  autocorrigés).
+  autocorrigés) ; *Économie contemporaine*, **cours 1** (fondements et finalités de l’activité économique : méthode de
+  l’épreuve, science économique, histoire des faits et de la pensée, opérations et indicateurs économiques : 17 leçons,
+  151 exercices, avec les séances 1 à 4 du livret, les exercices autocorrigés, un sujet d’entraînement corrigé et le
+  devoir 1 et son corrigé).
 - Outre le PDF du cours, chaque cours peut avoir ses autres PDF (livret d’applications, devoir, corrigé) : les liens 📒
   y mènent directement, et on les envoie dans *Réglages → PDF des cours*, qui dit aussi lesquels manquent.
 - Installable sur Android comme une application (PWA), fonctionne hors ligne, progression enregistrée sur le NAS.
