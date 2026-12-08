@@ -310,3 +310,35 @@ textarea.code:focus{border-color:var(--accent);outline:none}
 .journal-sol table{width:100%;font-size:.85rem}
 .journal-sol th,.journal-sol td{padding:5px 6px}
 .journal-sol tr.cr td:nth-child(2){padding-left:16px}
+
+/* Ordinateur : plus de place, plusieurs colonnes, le PDF à côté de la leçon */
+@media (min-width:1024px){
+  body{padding:0 32px 64px}
+  .wrap{max-width:1180px}
+  .wrap.reading{max-width:980px}
+  .wrap.wide{max-width:1400px}
+  .top{padding:16px 0}
+  .stack{gap:20px}
+  .hero{padding:28px 32px;border-radius:24px}
+  .hero h1{font-size:2.4rem}
+  .hero-stats div{min-width:110px;padding:12px 16px}
+  .cards{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .card{padding:20px}
+  .chapters,.lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .chapter,.lesson{height:100%}
+  .exlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .learn,.ex{padding:26px 30px}
+  .learn .md,.ex-q{font-size:1.06rem}
+  .ach-fams{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+}
+@media (min-width:1500px){
+  .wrap{max-width:1360px}
+  .chapters,.lessons{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .exlist{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* grand écran : le PDF ouvert depuis une leçon s’affiche à droite, la leçon reste visible à gauche */
+@media (min-width:1200px){
+  .pdf-overlay{left:auto;width:min(52vw,1000px);border-left:1px solid var(--line);box-shadow:-12px 0 32px rgba(20,10,35,.12);padding:8px 20px 48px}
+  .wrap.docked{max-width:none;margin:0 calc(min(52vw,1000px) + 8px) 0 0}
+  .wrap.docked .chapters,.wrap.docked .lessons,.wrap.docked .exlist{grid-template-columns:minmax(0,1fr)}
+}

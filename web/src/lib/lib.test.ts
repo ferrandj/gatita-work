@@ -4,7 +4,9 @@ import { compareTables } from './sqlrun';
 import { dayStreaks, emptyData, mergeData, normalize, recordAttempt } from './progress';
 import { pickRandom } from './pick';
 import { findAnchor } from './pdfmatch';
-import { parseBlocks } from './md';
+import { inline, parseBlocks } from './md';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { createElement, Fragment } from 'react';
 import type { Exercise } from '../content/types';
 
 describe('course-style SQL', () => {
@@ -70,5 +72,14 @@ describe('pdf anchors and markdown', () => {
   it('parses blocks', () => {
     expect(parseBlocks('Texte\n\n- a\n- b\n\n```\nSELECT 1\n```\n\n| A | B |\n|---|---|\n| 1 | 2 |\n\n> note').map((b) => b.t))
       .toEqual(['p', 'ul', 'code', 'table', 'note']);
+  });
+  it('renders *italic* but not a lone star', () => {
+    const html = renderToStaticMarkup(createElement(Fragment, null, inline('apprécié *in concreto* ; 2 * 3 ; **gras**')));
+    expect(html).toBe('apprécié <em>in concreto</em> ; 2 * 3 ; <strong>gras</strong>');
+  });
+  it('joins the indented continuation lines of a list item', () => {
+    expect(parseBlocks('- a **gras\n  suite** b\n- c\n  d\n\nApres')).toEqual([
+      { t: 'ul', items: ['a **gras suite** b', 'c d'] }, { t: 'p', text: 'Apres' }
+    ]);
   });
 });

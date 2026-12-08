@@ -7,6 +7,9 @@ import { PdfViewer } from './components/PdfViewer';
 import { Celebration, Trophies } from './components/Trophies';
 import { Settings } from './components/Settings';
 
+/** Screens read line by line (lesson, exercise): on a computer they keep a comfortable line length. */
+const READING = new Set<Route['name']>(['lesson', 'exercise', 'random']);
+
 export function App(): ReactNode {
   const r = useRoute();
   const { status, run, defs, data, pdf, closePdf } = useApp();
@@ -27,7 +30,7 @@ export function App(): ReactNode {
     default: page = <NotFound />;
   }
   return (
-    <div className={'wrap' + (r.name === 'pdf' ? ' wide' : '')}>
+    <div className={'wrap' + (r.name === 'pdf' ? ' wide' : READING.has(r.name) ? ' reading' : '') + (pdf ? ' docked' : '')}>
       <header className="top">
         {up && <a className="nav-btn back" href={up.to} aria-label={'Retour : ' + up.label}>← <span>{up.label}</span></a>}
         <a className="brand" href={href.home()}>

@@ -2,17 +2,18 @@ import { Fragment, type ReactNode } from 'react';
 
 /**
  * Tiny Markdown subset for the course text (no HTML, so nothing can be injected):
- * paragraphs, "- " lists, "1. " lists, "> " notes, ``` code blocks, | tables |, **bold**, `code`.
+ * paragraphs, "- " lists, "1. " lists, "> " notes, ``` code blocks, | tables |, **bold**, *italic*, `code`.
  */
 
 export function inline(text: string, key = 'i'): ReactNode {
   const out: ReactNode[] = [];
-  const re = /(\*\*([^*]+)\*\*|`([^`]+)`)/g;
+  const re = /(\*\*([^*]+)\*\*|`([^`]+)`|(?<![*\w])\*(?![\s*])([^*\n]+?)(?<!\s)\*(?![*\w]))/g;
   let last = 0, m: RegExpExecArray | null, n = 0;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index));
     if (m[2] !== undefined) out.push(<strong key={key + n++}>{inline(m[2], key + 'b' + n)}</strong>);
-    else out.push(<code key={key + n++}>{m[3]}</code>);
+    else if (m[3] !== undefined) out.push(<code key={key + n++}>{m[3]}</code>);
+    else out.push(<em key={key + n++}>{inline(m[4], key + 'e' + n)}</em>);
     last = re.lastIndex;
   }
   if (last < text.length) out.push(text.slice(last));
@@ -52,7 +53,13 @@ export function parseBlocks(src: string): Block[] {
     if (ul.test(line) || ol.test(line)) {
       const re = ul.test(line) ? ul : ol;
       const items: string[] = [];
-      while (i < lines.length && re.test(lines[i])) items.push((re.exec(lines[i]) as RegExpExecArray)[1]), i++;
+      while (i < lines.length) {
+        if (re.test(lines[i])) items.push((re.exec(lines[i]) as RegExpExecArray)[1]);
+        // an indented line that is not a new item continues the previous item
+        else if (/^\s+\S/.test(lines[i]) && !ul.test(lines[i]) && !ol.test(lines[i])) items[items.length - 1] += ' ' + lines[i].trim();
+        else break;
+        i++;
+      }
       blocks.push({ t: re === ul ? 'ul' : 'ol', items });
       continue;
     }
