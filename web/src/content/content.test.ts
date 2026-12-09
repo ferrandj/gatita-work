@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allExercises, allLessons, getSubjects } from './index';
+import { allExercises, allLessons, getSubjects, locate } from './index';
 import { loadRepoContent } from '../test/content';
 import { grade, openDb, runScript } from '../lib/sqlrun';
 import type { CalculEx, EcritureEx, FormuleEx, SqlEx } from './types';
@@ -23,13 +23,16 @@ describe('course content', () => {
   });
 
   it('points every explanation and exercise to a page of the course', () => {
+    // a training course without PDF (« pdf: aucun ») has no page to point to
+    const hasPdf = (id: string): boolean => !!locate(id)?.course.pdf;
     for (const l of allLessons()) for (const s of l.steps) {
+      if (!hasPdf(l.id)) continue;
       const ref = s.kind === 'learn' ? s.ref : s.ex.ref;
       expect(ref.page, l.id).toBeGreaterThan(0);
       expect(ref.page, l.id).toBeLessThanOrEqual(400);
       expect(ref.section.length, l.id).toBeGreaterThan(3);
     }
-    for (const e of exs) expect(e.ref.page, e.id).toBeGreaterThan(0);
+    for (const e of exs) if (hasPdf(e.id)) expect(e.ref.page, e.id).toBeGreaterThan(0);
   });
 
   it('has consistent multiple choice, fill and order exercises', () => {

@@ -18,7 +18,7 @@ export function Settings(): ReactNode {
   const courses = getSubjects().flatMap((s) => s.courses.flatMap((c) => [
     { key: c.pdf, subject: s.short, label: `${s.short} · Cours ${c.num}`, short: `Cours ${c.num}`, pdf: c.pdf },
     ...(c.docs || []).map((d) => ({ key: d.pdf, subject: s.short, label: `${s.short} · Cours ${c.num} · ${d.title}`, short: d.title, pdf: d.pdf }))
-  ])).filter((x, i, all) => all.findIndex((y) => y.key === x.key) === i);
+  ])).filter((x, i, all) => x.key && all.findIndex((y) => y.key === x.key) === i);
   const missing = pdfs ? courses.filter((c) => !pdfs[c.pdf]) : [];
   const missingBySubject = missing.reduce<Record<string, string[]>>((acc, c) => { (acc[c.subject] ||= []).push(c.short); return acc; }, {});
 

@@ -8,7 +8,9 @@ une petite musique (médailles générales, par type d’exercice, et pour chaqu
 - Matière → cours → chapitre → leçons ou exercices, ou **exercices au hasard** (chapitre, cours, matière ou tout).
 - Chaque explication, exercice et correction a un lien 📖 vers l’endroit exact du cours.
 - Contenu actuel : *Système d’information de gestion*, **cours 1** (les données, SQL pour débutant : 36 leçons, 447 exercices
-  dont 219 requêtes SQL) et **cours 2** (le tableur : 24 leçons, 213 exercices dont 123 formules calculées par un mini-tableur
+  dont 219 requêtes SQL), **Entraînement SQL** (60 leçons du premier SELECT à l’analyse de données — jointures,
+  fonctions fenêtre, CTE, JSON, regex, cohortes, RFM, MRR… — 203 exercices originaux dont 189 requêtes, sur deux bases
+  d’entraînement, sans PDF) et **cours 2** (le tableur : 24 leçons, 213 exercices dont 123 formules calculées par un mini-tableur
   intégré, qui vérifie aussi la recopie et les $) ; *Comptabilité*, **cours 1** (la modélisation comptable : 22 leçons,
   383 exercices dont 99 écritures au journal corrigées automatiquement, avec le devoir 1 et son corrigé), **cours 2**
   (les opérations courantes : TVA, achats et ventes, paie, investissements, trésorerie, devises : 15 leçons,

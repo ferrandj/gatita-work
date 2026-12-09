@@ -111,9 +111,19 @@ Ok
   it('reports mistakes with the file and line', () => {
     const c = parseContent({ ...base, 'm/c/ch1/01-l.md': '---\nid: l1\ntitle: L\n---\n\n::: qcm q1\n== question\nQ\n:::\n\n::: sql s1\nref: 3 | X\n== question\nQ\n== solution\nSELECT 1\n== explication\nE\n:::\n\n::: bidule\n:::\n' });
     const msgs = c.errors.map((e) => `${e.file}:${e.line} ${e.message}`).join('\n');
-    expect(msgs).toMatch(/01-l\.md:6 q1 : ref manquante/);
+    expect(msgs).toMatch(/01-l\.md:6 q1 : == explication manquante/);
     expect(msgs).toMatch(/s1 : base manquante/);
     expect(msgs).toMatch(/Type de bloc inconnu/);
+  });
+
+  it('needs a ref in a course with a PDF, not in a training course without PDF', () => {
+    const ex = '::: qcm q1\n== question\nQ\n== choix\n- [x] a\n- [ ] b\n== explication\nE\n:::\n';
+    const withPdf = parseContent({ ...base, 'm/c/ch1/01-l.md': '---\nid: l1\ntitle: L\n---\n' + ex });
+    expect(withPdf.errors.map((e) => e.message).join('\n')).toMatch(/q1 : ref manquante/);
+    const training = parseContent({ ...base, 'm/c/course.md': '---\nid: c\nnum: 9\ntitle: T\npdf: aucun\nlabel: Entraînement SQL\n---\n', 'm/c/ch1/01-l.md': '---\nid: l1\ntitle: L\n---\n' + ex });
+    expect(training.errors).toEqual([]);
+    const co = training.subjects[0].courses[0];
+    expect([co.pdf, co.label]).toEqual(['', 'Entraînement SQL']);
   });
 
   it('detects duplicate ids and unknown bases', () => {

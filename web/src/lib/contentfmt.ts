@@ -7,7 +7,7 @@ import { parseAccounts, parseArticles, parseFields, parseItems } from './compta'
  * Reads the course content from plain text files (see CONTENT.md at the root of the repository).
  *
  *   content/<matière>/subject.md                 front matter: id, title, short, color, icon, order
- *   content/<matière>/<cours>/course.md          front matter: id, num, title, pdf, doc-<clé>: <pdf> | <titre>
+ *   content/<matière>/<cours>/course.md          front matter: id, num, title, pdf (« aucun » : pas de PDF), label, doc-<clé>: <pdf> | <titre>
  *   content/<matière>/plan-comptes.md            front matter "type: comptes", then "101 | Capital" lines
  *   content/<matière>/<cours>/bases/<id>.sql     sample database (header lines "-- title:", "-- ref:", "-- note:", "-- schema:")
  *   content/<matière>/<cours>/<chapitre>/chapter.md   front matter: id, num, title, page, soon
@@ -37,6 +37,10 @@ function frontMatter(text: string): Raw {
   }
   return { meta, body: lines.slice(i + 1).join('\n'), bodyLine: i + 2 };
 }
+
+/** Place used when a block has no « ref: » (allowed only in a course without PDF, checked once the tree is built). */
+const NO_REF: Ref = { page: 0, section: '' };
+const noPdf = (v?: string): boolean => /^(aucun|none|-|non)$/i.test((v || '').trim());
 
 export function parseRef(v: string): Ref | null {
   const [p, section = '', anchor = ''] = v.split('|').map((s) => s.trim());
@@ -113,8 +117,8 @@ function toExercise(b: Block, file: string, errors: ParseError[]): Exercise | nu
   const err = (message: string): null => { errors.push({ file, line: b.line, message: `${b.arg || '(sans id)'} : ${message}` }); return null; };
   const id = b.arg;
   if (!/^[\w-]+$/.test(id)) return err('identifiant manquant ou invalide (lettres, chiffres, - et _)');
-  const ref = b.fields.ref ? parseRef(b.fields.ref) : null;
-  if (!ref) return err('ref manquante ou invalide (ex. « ref: 79 | I. A. Le SELECT | texte de la page »)');
+  const ref = b.fields.ref ? parseRef(b.fields.ref) : NO_REF;
+  if (!ref) return err('ref invalide (ex. « ref: 79 | I. A. Le SELECT | texte de la page »)');
   const q = b.sections.question || b.body;
   if (!q) return err('== question manquante');
   const explain = b.sections.explication || '';
@@ -203,8 +207,8 @@ function parseLessonFile(file: string, text: string, errors: ParseError[]): { le
   const steps: Step[] = [];
   for (const b of bs) {
     if (b.kind === 'cours') {
-      const ref = b.fields.ref ? parseRef(b.fields.ref) : null;
-      if (!ref) { errors.push({ file, line: b.line, message: `cours « ${b.arg} » : ref manquante ou invalide` }); continue; }
+      const ref = b.fields.ref ? parseRef(b.fields.ref) : NO_REF;
+      if (!ref) { errors.push({ file, line: b.line, message: `cours « ${b.arg} » : ref invalide` }); continue; }
       if (!b.body) { errors.push({ file, line: b.line, message: `cours « ${b.arg} » : texte vide` }); continue; }
       const see = seeRefs(b, file, errors);
       steps.push({ kind: 'learn', title: b.arg || 'À retenir', body: b.body, ref, ...(see.length ? { see } : {}) });
@@ -233,8 +237,8 @@ export function parseDb(file: string, text: string, errors: ParseError[]): Sampl
     if (m) { inSchema = m[1].toLowerCase() === 'schema'; if (!inSchema) head[m[1].toLowerCase()] = m[2].trim(); else if (m[2].trim()) schema.push(m[2].trim()); continue; }
     if (inSchema && c.trim()) schema.push(c.trim());
   }
-  const ref = head.ref ? parseRef(head.ref) : null;
-  if (!ref) { errors.push({ file, line: 1, message: 'base : ligne « -- ref: page | section » manquante' }); return null; }
+  const ref = head.ref ? parseRef(head.ref) : NO_REF;
+  if (!ref) { errors.push({ file, line: 1, message: 'base : ligne « -- ref: page | section » invalide' }); return null; }
   return { id, title: head.title || id, ref: { page: ref.page, section: ref.section }, schema: schema.join('\n'), ...(head.note ? { note: head.note } : {}), sql: text };
 }
 
@@ -247,6 +251,7 @@ const yes = (v?: string): boolean => /^(oui|yes|true|1)$/i.test(v || '');
 export function parseContent(files: Files): Content {
   const errors: ParseError[] = [];
   const dbs: Record<string, SampleDb> = {};
+  const dbDirs: Record<string, string> = {};
   const sheets: Record<string, SheetFile> = {};
   const accounts: Record<string, string> = {};
   const paths = Object.keys(files).sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
@@ -268,14 +273,14 @@ export function parseContent(files: Files): Content {
         const [pdf, title = ''] = v.split('|').map((x) => x.trim());
         return { key: k.slice(4), pdf, title: title || pdf };
       });
-      courses.push({ id: meta.id, num: num(meta.num, 1), title: meta.title, pdf: meta.pdf || meta.id, ...(docs.length ? { docs } : {}), chapters: [], dir: dirOf(p) });
+      courses.push({ id: meta.id, num: num(meta.num, 1), title: meta.title, pdf: noPdf(meta.pdf) ? '' : meta.pdf || meta.id, ...(meta.label ? { label: meta.label } : {}), ...(docs.length ? { docs } : {}), chapters: [], dir: dirOf(p) });
     } else if (name === 'chapter.md') {
       const { meta } = frontMatter(files[p]);
       if (!meta.id || !meta.title) { errors.push({ file: p, line: 1, message: 'chapitre : il faut id et title' }); continue; }
       chapters.push({ id: meta.id, num: num(meta.num, 1), title: meta.title, page: num(meta.page, 1), lessons: [], exercises: [], ...(yes(meta.soon) ? { soon: true } : {}), dir: dirOf(p) });
     } else if (name.endsWith('.sql')) {
       const db = parseDb(p, files[p], errors);
-      if (db) dbs[db.id] = db;
+      if (db) { dbs[db.id] = db; dbDirs[db.id] = dirOf(p); }
     } else if (name.endsWith('.tab')) {
       const id = name.replace(/\.tab$/, '');
       try { sheets[id] = parseSheetFile(id, files[p]); } catch (e) { errors.push({ file: p, line: 0, message: (e as Error).message }); }
@@ -303,6 +308,15 @@ export function parseContent(files: Files): Content {
     const su = subjects.find((s) => co.dir.startsWith(s.dir + '/'));
     if (su) su.courses.push(strip(co) as Course);
     else errors.push({ file: co.dir + '/course.md', line: 1, message: 'cours hors d’un dossier de matière (subject.md ?)' });
+  }
+  // a course with a PDF needs a ref everywhere (only a training course without PDF may leave it out)
+  for (const co of courses) {
+    if (!co.pdf) continue;
+    for (const ch of co.chapters) {
+      for (const l of ch.lessons) for (const st of l.steps) if (st.kind === 'learn' && !st.ref.page) errors.push({ file: ch.id, line: 0, message: `${l.id} : « ${st.title} » : ref manquante` });
+      for (const e of [...ch.lessons.flatMap((l) => l.steps.flatMap((st) => (st.kind === 'ex' ? [st.ex] : []))), ...ch.exercises]) if (!e.ref.page) errors.push({ file: ch.id, line: 0, message: `${e.id} : ref manquante` });
+    }
+    for (const [id, dir] of Object.entries(dbDirs)) if (dir.startsWith(co.dir + '/') && !dbs[id].ref.page) errors.push({ file: dir + '/' + id + '.sql', line: 1, message: 'base : ligne « -- ref: page | section » manquante' });
   }
   subjects.sort((a, b) => a.order - b.order);
   for (const s of subjects) s.courses.sort((a, b) => a.num - b.num);

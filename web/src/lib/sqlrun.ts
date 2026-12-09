@@ -38,6 +38,13 @@ export async function openDb(id: DbId): Promise<Database> {
   db.create_function('MONTH', (v: unknown) => part(v, 5, 2));
   db.create_function('DAY', (v: unknown) => part(v, 8, 2));
   db.create_function('NOW', () => today());
+  // REGEXP (x REGEXP 'motif' or REGEXP_LIKE(x, 'motif')), missing from SQLite: JavaScript regular expressions
+  const re = (pattern: unknown, value: unknown): number | null => {
+    if (value === null || value === undefined || pattern === null || pattern === undefined) return null;
+    try { return new RegExp(String(pattern)).test(String(value)) ? 1 : 0; } catch { return null; }
+  };
+  db.create_function('REGEXP', (p: unknown, v: unknown) => re(p, v));
+  db.create_function('REGEXP_LIKE', (v: unknown, p: unknown) => re(p, v));
   const src = getDb(id);
   if (!src) throw new Error('Base inconnue : ' + id);
   db.run(src.sql);

@@ -98,10 +98,11 @@ function contentFamilies(d: Data): Family[] {
     for (const c of s.courses) {
       const xs = courseExercises(c);
       if (!xs.length) continue;
-      const nm = `${s.short} · cours ${c.num}`;
+      const cl = c.label ? c.label.toLowerCase() : `cours ${c.num}`;
+      const nm = c.label ? `${s.short} · ${c.label}` : `${s.short} · cours ${c.num}`;
       out.push({ group: s.title, key: `c-${c.id}`, name: nm, icon: s.icon, color: s.color, full: true, tiers: ladder(xs.length, [1, 10, 25, 50, 100, 200, 300]), value: nSolved(d, xs),
-        title: (n, last) => (last ? `${nm} : tout réussi !` : n === 1 ? `Premier pas en ${s.short} (cours ${c.num})` : `${n} exercices en ${s.short} (cours ${c.num})`),
-        desc: (n) => `Réussis ${n} exercice(s) du cours ${c.num} de ${s.title} : « ${c.title} ».` });
+        title: (n, last) => (last ? `${nm} : tout réussi !` : n === 1 ? `Premier pas en ${s.short} (${cl})` : `${n} exercices en ${s.short} (${cl})`),
+        desc: (n) => `Réussis ${n} exercice(s) ${c.label ? `de « ${c.label} »` : `du cours ${c.num}`} de ${s.title} : « ${c.title} ».` });
       for (const ch of c.chapters) {
         if (!/^devoir/i.test(ch.title)) continue;
         const dx = chapterExercises(ch);

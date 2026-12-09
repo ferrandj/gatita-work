@@ -3,7 +3,7 @@
  * the course PDF it comes from (`Ref`), so it can always be checked against the book.
  */
 
-/** A place in the course PDF. `page` is the page number printed in the book (it is also the page of the PDF file). */
+/** A place in the course PDF. `page` is the page number printed in the book (it is also the page of the PDF file); 0 = no place (course without PDF). */
 export interface Ref {
   page: number;
   /** Human label of the part of the course, e.g. "I. A. Le SELECT". */
@@ -106,7 +106,11 @@ export interface Chapter {
 /** Other PDFs of a course (booklet of applications…): `ref: ap:21 | …` points to page 21 of the PDF of key "ap". */
 export interface CourseDoc { key: string; pdf: string; title: string }
 
-export interface Course { id: string; num: number; title: string; pdf: string; docs?: CourseDoc[]; chapters: Chapter[] }
+/**
+ * `pdf` is empty for a training course that has no PDF (« pdf: aucun » in course.md): its refs are then optional (page 0 =
+ * no link). `label` replaces « Cours N » in the interface (e.g. « Entraînement SQL »).
+ */
+export interface Course { id: string; num: number; title: string; pdf: string; label?: string; docs?: CourseDoc[]; chapters: Chapter[] }
 
 export interface Subject { id: string; title: string; short: string; color: string; icon: string; courses: Course[] }
 

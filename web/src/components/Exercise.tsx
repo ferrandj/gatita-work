@@ -247,7 +247,7 @@ function Sql({ ex, locked, onCheck }: { ex: SqlEx; locked: boolean; onCheck: (ok
           <summary>🗄️ Base « {db.title} » — voir les tables</summary>
           <pre>{db.schema}</pre>
           {db.note && <p className="hint">{db.note}</p>}
-          <p className="hint">Structure tirée du cours (p. {db.ref.page}) ; les lignes sont des exemples pour s’entraîner.</p>
+          <p className="hint">{db.ref.page ? <>Structure tirée du cours (p. {db.ref.page}) ; les lignes sont des exemples pour s’entraîner.</> : 'Base d’entraînement : tables et lignes inventées pour s’exercer.'}</p>
         </details>
       )}
       <textarea className="code" rows={6} value={text} onChange={(e) => setText(e.target.value)} disabled={locked}

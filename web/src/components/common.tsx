@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Ref } from '../content/types';
-import { locate, findCourse, pdfOf } from '../content';
+import { locate, findCourse, pdfOf, courseLabel } from '../content';
 import { href } from '../lib/route';
 import { useApp } from '../state/app';
 import { METALS, type Def } from '../lib/achievements';
@@ -11,11 +11,12 @@ export function RefLink({ r, course, compact }: { r: Ref; course: string; compac
   const c = findCourse(course)?.course;
   const pdf = pdfOf(course, r);
   const doc = r.doc ? c?.docs?.find((d) => d.key === r.doc) : undefined;
+  if (!r.page || !pdf) return null;
   return (
     <a className="ref" href={href.pdf(pdf, r.page, r.anchor)} title={doc ? `Ouvrir « ${doc.title} » à ce passage` : 'Ouvrir le cours à ce passage'}
       onClick={(e) => { e.preventDefault(); update((d) => { d.counters.pdf++; }); openPdf({ course: pdf, page: r.page, q: r.anchor }); }}>
       <span aria-hidden="true">{doc ? '📒' : '📖'}</span>
-      <span>{compact ? '' : doc ? `${doc.title} · ` : `Cours ${c?.num ?? ''} · `}p. {r.page} · {r.section}</span>
+      <span>{compact ? '' : doc ? `${doc.title} · ` : `${c ? courseLabel(c) : 'Cours'} · `}p. {r.page} · {r.section}</span>
     </a>
   );
 }
@@ -26,6 +27,7 @@ export const courseOf = (id: string): string => locate(id)?.course.id || '';
 /** "📖 …" button that opens a page of the course PDF over the current screen. */
 export function PdfButton({ course, page, label }: { course: string; page: number; label: string }): ReactNode {
   const { openPdf } = useApp();
+  if (!course) return null;
   return <a className="btn ghost" href={href.pdf(course, page)} onClick={(e) => { e.preventDefault(); openPdf({ course, page }); }}>{label}</a>;
 }
 

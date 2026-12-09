@@ -16,6 +16,7 @@ content/
     cours1/                        un cours
       course.md                    id, num, title, pdf  (pdf = nom du fichier data/pdf/<pdf>.pdf)
                                    doc-ap: <pdf> | Livret d’applications   (facultatif : un autre PDF du cours)
+    sql/                           un cours d’entraînement sans PDF (course.md : pdf: aucun, label: Entraînement SQL)
       bases/ladore.sql             une base d’exemple pour les requêtes à taper
       feuilles/colonies.tab        une feuille de tableur pour les formules à taper
       ch4/                         un chapitre
@@ -54,6 +55,10 @@ Pour viser un autre PDF du cours (déclaré par `doc-ap:` dans `course.md`), on 
 
 D’autres liens peuvent s’ajouter sous la `ref`, un par ligne `voir:` (même format) : ils s’affichent avec l’explication
 ou avec la correction. Ex. `voir: corrige:4 | Corrigé du devoir 1 · Question 11 | 0,5 point par date`.
+
+**Exception : un cours d’entraînement sans PDF.** Si `course.md` contient `pdf: aucun`, ses leçons, exercices et bases
+n’ont pas besoin de `ref` (pas de lien 📖, pas de bouton PDF). `label:` remplace alors « Cours N » dans les menus
+(ex. `label: Entraînement SQL`). Le contenu reste original : on ne recopie pas d’exercices d’un site ou d’un livre.
 
 ### Explication de cours
 
@@ -104,6 +109,11 @@ Un nombre s’écrit sans guillemets.
 ```
 
 La requête de l’élève et la solution sont exécutées sur deux copies neuves de la base ; les **résultats** sont comparés (mêmes colonnes dans le même ordre, mêmes lignes). L’écriture du cours est acceptée : dates `#01/09/2019#`, textes entre `"…"`, `LIKE "Etui*"`, `[Ligne facture]`, `Facture.#NumClient`, `YEAR()`, `MONTH()`, `NOW()`.
+
+Le moteur est SQLite : fonctions fenêtre, `WITH RECURSIVE`, JSON (`json_extract`, `->>`, `json_each`), `COUNT(*) FILTER (WHERE …)`,
+`median()`, `EXPLAIN QUERY PLAN` marchent. L’appli ajoute `x REGEXP 'motif'` (et `REGEXP_LIKE(x, 'motif')`), avec les
+expressions régulières de JavaScript. Dans une vérification, écrire les noms de colonnes gênants entre `[ ]`, pas entre `"…"`
+(qui deviennent des textes).
 
 ### Formule de tableur à taper (corrigée par le calcul)
 

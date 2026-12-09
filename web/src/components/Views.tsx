@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import {
   chapterExercises, courseExercises, findChapter, findCourse, findExercise, findLesson, findSubject, getSubjects, lessonExercises,
-  locate, subjectExercises, allExercises
+  locate, subjectExercises, allExercises, courseLabel
 } from '../content';
 import type { Exercise as Ex, Lesson } from '../content/types';
 import { Md } from '../lib/md';
@@ -71,7 +71,7 @@ export function SubjectView({ id }: { id: string }): ReactNode {
             <a key={c.id} className="card" href={href.course(c.id)} style={{ '--c': s.color } as React.CSSProperties}>
               <span className="card-icon num" aria-hidden="true">{c.num}</span>
               <div className="card-body">
-                <h2>Cours {c.num} — {c.title}</h2>
+                <h2>{courseLabel(c)} — {c.title}</h2>
                 <small>{c.chapters.filter((x) => !x.soon).length} chapitre(s) disponibles · {exs.length} exercices</small>
                 <Bar value={count(exs, (e) => solved(data, e))} max={exs.length} label={'Progression cours ' + c.num} />
               </div>
@@ -90,8 +90,8 @@ export function CourseView({ id }: { id: string }): ReactNode {
   const { subject: s, course: c } = f;
   return (
     <div className="stack">
-      <Crumbs items={[{ label: 'Accueil', to: href.home() }, { label: s.short, to: href.subject(s.id) }, { label: `Cours ${c.num}` }]} />
-      <h1>Cours {c.num} — {c.title}</h1>
+      <Crumbs items={[{ label: 'Accueil', to: href.home() }, { label: s.short, to: href.subject(s.id) }, { label: courseLabel(c) }]} />
+      <h1>{courseLabel(c)} — {c.title}</h1>
       <div className="row">
         <RandomButton scope={c.id} label="Au hasard dans ce cours" />
         <PdfButton course={c.pdf} page={3} label="📖 Ouvrir le cours (PDF)" />
@@ -131,7 +131,7 @@ export function ChapterView({ id, tab }: { id: string; tab: 'lessons' | 'exercis
   const shown = exs.filter((e) => filter === 'all' || (filter === 'todo' ? !solved(data, e.id) : data.attempts[e.id]?.last === 'ko'));
   return (
     <div className="stack">
-      <Crumbs items={[{ label: 'Accueil', to: href.home() }, { label: s.short, to: href.subject(s.id) }, { label: `Cours ${c.num}`, to: href.course(c.id) }, { label: `Chap. ${ch.num}` }]} />
+      <Crumbs items={[{ label: 'Accueil', to: href.home() }, { label: s.short, to: href.subject(s.id) }, { label: courseLabel(c), to: href.course(c.id) }, { label: `Chap. ${ch.num}` }]} />
       <h1>Chapitre {ch.num} — {ch.title}</h1>
       <div className="row">
         <RandomButton scope={ch.id} label="Au hasard dans ce chapitre" />
@@ -296,7 +296,7 @@ export function RandomSession({ scope, seed }: { scope: string; seed: string }):
   const { pool, label } = useMemo(() => {
     if (scope === 'all') return { pool: allExercises(), label: 'Toutes les matières' };
     const s = findSubject(scope); if (s) return { pool: subjectExercises(s), label: s.title };
-    const c = findCourse(scope); if (c) return { pool: courseExercises(c.course), label: `Cours ${c.course.num} — ${c.course.title}` };
+    const c = findCourse(scope); if (c) return { pool: courseExercises(c.course), label: `${courseLabel(c.course)} — ${c.course.title}` };
     const ch = findChapter(scope); if (ch) return { pool: chapterExercises(ch.chapter), label: `Chapitre ${ch.chapter.num} — ${ch.chapter.title}` };
     return { pool: [], label: '' };
   }, [scope]);
@@ -326,7 +326,7 @@ export function RandomSession({ scope, seed }: { scope: string; seed: string }):
       <header className="lesson-head">
         <div className="row step-nav"><p className="eyebrow">🎲 Au hasard · {label}</p><a className="btn ghost" href={scopeHref(scope)}>✕ Arrêter la série</a></div>
         <div className="steps-bar"><Bar value={k + 1} max={picks.length} label="Avancement de la série" /><small>{k + 1} / {picks.length}</small></div>
-        {where && <small className="hint">Cours {where.course.num} · Chap. {where.chapter.num} — {where.chapter.title}</small>}
+        {where && <small className="hint">{courseLabel(where.course)} · Chap. {where.chapter.num} — {where.chapter.title}</small>}
       </header>
       {e && where && <Exercise key={e.id + k} ex={e} course={where.course.id} onNext={next} nextLabel={k + 1 < picks.length ? 'Question suivante' : 'Voir mon score'} />}
     </div>

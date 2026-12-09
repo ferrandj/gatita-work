@@ -20,6 +20,8 @@ export interface Located { subject: Subject; course: Course; chapter: Chapter }
 
 export const lessonExercises = (l: Lesson): Exercise[] => l.steps.flatMap((s) => (s.kind === 'ex' ? [s.ex] : []));
 export const chapterExercises = (c: Chapter): Exercise[] => [...c.lessons.flatMap(lessonExercises), ...c.exercises];
+/** « Cours 2 », or the label of a training course (« Entraînement SQL »). */
+export const courseLabel = (c: Pick<Course, 'num' | 'label'>): string => c.label || `Cours ${c.num}`;
 export const courseExercises = (c: Course): Exercise[] => c.chapters.flatMap(chapterExercises);
 export const subjectExercises = (s: Subject): Exercise[] => s.courses.flatMap(courseExercises);
 
